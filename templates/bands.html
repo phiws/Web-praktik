@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Band Recommendations</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>My Favorite Band Recommendations</h1>
+      <nav>
+        <a href="{{ url_for('index') }}"><button>Home</button></a>
+        <a href="{{ url_for('login') }}"><button>Login</button></a>
+      </nav>
+    </header>
+
+    <main>
+      <h2>Recommended Bands</h2>
+
+      <!-- Tombol Band -->
+      <div class="band-buttons">
+        <button onclick="showSongs('arctic')">Arctic Monkeys</button>
+        <button onclick="showSongs('1975')">The 1975</button>
+        <button onclick="showSongs('coldplay')">Coldplay</button>
+        <button onclick="showSongs('reality')">Reality Club</button>
+      </div>
+
+      <!-- Area Top Lagu -->
+      <div id="songDisplay" class="song-list">
+        <h3 id="bandName"></h3>
+        <ul id="topSongs"></ul>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 Spotify Members. Created by You 🎶</p>
+    </footer>
+
+    <script>
+      // Data top 3 lagu tiap band
+      const songs = {
+        arctic: {
+          name: "Arctic Monkeys",
+          list: ["Do I Wanna Know", "R U Mine?", "Fluorescent Adolescent"],
+        },
+        1975: {
+          name: "The 1975",
+          list: [
+            "Somebody Else",
+            "The Sound",
+            "If You're Too Shy (Let Me Know)",
+          ],
+        },
+        coldplay: {
+          name: "Coldplay",
+          list: ["Yellow", "Viva La Vida", "Fix You"],
+        },
+        reality: {
+          name: "Reality Club",
+          list: ["A Sorrowful Reunion", "Elastic Hearts", "Alexandra"],
+        },
+      };
+
+      function showSongs(bandKey) {
+        const band = songs[bandKey];
+        const songList = document.getElementById("topSongs");
+        const bandName = document.getElementById("bandName");
+        const display = document.getElementById("songDisplay");
+
+        // Bersihkan isi sebelumnya
+        songList.innerHTML = "";
+        bandName.textContent = band.name;
+
+        // Tampilkan lagu-lagu
+        band.list.forEach((lagu) => {
+          const li = document.createElement("li");
+          li.textContent = lagu;
+          songList.appendChild(li);
+        });
+
+        display.style.display = "block";
+      }
+    </script>
+  </body>
+</html>

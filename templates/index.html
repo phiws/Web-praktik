@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spotify Members - Home</title>
+    <link rel="stylesheet" href="../static/styles.css" />
+  </head>
+  <body>
+    <header>
+<header>
+  <h1>Spotipi Members</h1>
+  <p>Tidak di endorse</p>
+  <nav>
+    <a href="{{ url_for('login') }}"><button>Login</button></a>
+    <a href="{{ url_for('bands') }}"><button>Band Recommendations</button></a>
+  </nav>
+</header>
+
+
+    <main>
+      <h2>Recommended Songs for Members</h2>
+      <div class="recommendations">
+        <div
+          class="song-card"
+          onclick="playSong('No One Heard', 'Declan McKenna')"
+        >
+          <img
+            src="https://i.pinimg.com/1200x/5e/dc/6c/5edc6cfb41850984cb412ff95ba80d25.jpg"
+            alt="No One Heard by Declan McKenna"
+          />
+          <h3>No One Heard</h3>
+          <p>Declan McKenna</p>
+        </div>
+        <div
+          class="song-card"
+          onclick="playSong('It\'s Not Living', 'The 1975')"
+        >
+          <img
+            src="https://i.pinimg.com/736x/4a/db/6f/4adb6f7cb181f06a4ffad19ffa3f4ecf.jpg"
+            alt="It's Not Living by The 1975"
+          />
+          <h3>It's Not Living</h3>
+          <p>The 1975</p>
+        </div>
+        <div
+          class="song-card"
+          onclick="playSong('A Sorrowful Reunion', 'Reality Club')"
+        >
+          <img
+            src="https://i.pinimg.com/736x/c5/01/ce/c501cee602c5a33a7161b41ede88ea71.jpg"
+            alt="A Sorrowful Reunion by Reality Club"
+          />
+          <h3>A Sorrowful Reunion</h3>
+          <p>Reality Club</p>
+        </div>
+      </div>
+
+      <h2>Choose Your Membership Plan</h2>
+      <div class="plans">
+        <div class="plan" onclick="selectPlan('Premium')">
+          <h3>Premium Plan</h3>
+          <p>Ad-free music, unlimited skips, high quality.</p>
+        </div>
+        <div class="plan" onclick="selectPlan('Family')">
+          <h3>Family Plan</h3>
+          <p>Up to 6 accounts, family mix, ad-free.</p>
+        </div>
+        <div class="plan" onclick="selectPlan('Student')">
+          <h3>Student Plan</h3>
+          <p>Discounted premium for students.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 Join Spotipi Members rn.</p>
+    </footer>
+
+    <script src="../static/script.js"></script>
+  </body>
+</html>
