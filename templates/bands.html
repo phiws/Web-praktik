@@ -14,7 +14,6 @@
       <h1>My Favorite Band Recommendations</h1>
       <nav>
         <a href="{{ url_for('index') }}"><button>Home</button></a>
-        <a href="{{ url_for('login') }}"><button>Login</button></a>
       </nav>
     </header>
 
@@ -23,9 +22,8 @@
 
       <!-- Tombol Band -->
       <div class="band-buttons">
-        <button onclick="showSongs('arctic')">Arctic Monkeys</button>
+        <button onclick="showSongs('arctic')">The marias</button>
         <button onclick="showSongs('1975')">The 1975</button>
-        <button onclick="showSongs('coldplay')">Coldplay</button>
         <button onclick="showSongs('reality')">Reality Club</button>
       </div>
 
@@ -44,20 +42,12 @@
       // Data top 3 lagu tiap band
       const songs = {
         arctic: {
-          name: "Arctic Monkeys",
-          list: ["Do I Wanna Know", "R U Mine?", "Fluorescent Adolescent"],
+          name: "The marias",
+          list: ["Heavy", "Siena", "Nobody New"],
         },
         1975: {
-          name: "The 1975",
-          list: [
-            "Somebody Else",
-            "The Sound",
-            "If You're Too Shy (Let Me Know)",
-          ],
-        },
-        coldplay: {
-          name: "Coldplay",
-          list: ["Yellow", "Viva La Vida", "Fix You"],
+          name: "Mac DeMarco",
+          list: ["My kind of woman", "No one heart", "Moonlight on the river"],
         },
         reality: {
           name: "Reality Club",

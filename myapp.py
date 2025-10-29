@@ -1,26 +1,36 @@
-# import library
+# ==========================
+# IMPORT LIBRARY
+# ==========================
 from flask import Flask, render_template, session, request, redirect, url_for, flash
 from flask_mysqldb import MySQL
 
-# init main app
+# ==========================
+# INISIALISASI APP
+# ==========================
 app = Flask(__name__)
 app.secret_key = '!@#$%'
 
-# konfigurasi database
+# ==========================
+# KONFIGURASI DATABASE
+# ==========================
 app.config['MYSQL_HOST'] = 'localhost'
 app.config['MYSQL_USER'] = 'root'
 app.config['MYSQL_PASSWORD'] = ''
 app.config['MYSQL_DB'] = 'flaskmysql'
 
-# inisialisasi koneksi MySQL
+# INISIALISASI MYSQL
 mysql = MySQL(app)
 
 # ==========================
 # ROUTE: HALAMAN UTAMA
 # ==========================
 @app.route('/')
+def home():
+    """Halaman utama sebelum login"""
+    return render_template('home.html')
+
+@app.route('/')
 def index():
-    """Halaman utama - tampilkan index.html"""
     return render_template('index.html')
 
 # ==========================
@@ -29,7 +39,7 @@ def index():
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     """Proses login pengguna"""
-    if request.method == 'POST' and 'email' in request.form and 'password' in request.form:
+    if request.method == 'POST':
         email = request.form['email']
         passwd = request.form['password']
 
@@ -48,44 +58,52 @@ def login():
 
     return render_template('login.html')
 
-
+# ==========================
+# ROUTE: REGISTER
+# ==========================
 @app.route('/register', methods=['GET', 'POST'])
 def register():
+    """Form registrasi akun baru"""
     if request.method == 'POST':
         username = request.form['username']
         email = request.form['email']
         password = request.form['password']
 
-        if email in users:
-            flash("Email sudah terdaftar.", "error")
+        # Validasi: Pastikan password angka saja
+        if not password.isdigit():
+            flash("Password harus berupa angka!", "danger")
+            return redirect(url_for('register'))
+
+        cur = mysql.connection.cursor()
+        # Cek apakah email sudah ada
+        cur.execute("SELECT * FROM users WHERE email = %s", (email,))
+        existing = cur.fetchone()
+
+        if existing:
+            flash("Email sudah terdaftar.", "danger")
         else:
-            users[email] = {"username": username, "password": password}
+            # Masukkan data baru
+            cur.execute(
+                "INSERT INTO users (username, email, password) VALUES (%s, %s, %s)",
+                (username, email, password)
+            )
+            mysql.connection.commit()
             flash("Pendaftaran berhasil! Silakan login.", "success")
             return redirect(url_for('login'))
-    return render_template('register.html')
 
-# ==========================
-# ROUTE: HOME (Setelah Login)
-# ==========================
-@app.route('/home')
-def home():
-    """Halaman home setelah login"""
-    if 'is_logged_in' in session:
-        username = session['username']
-        cur = mysql.connection.cursor()
-        cur.execute("SELECT id, username, email FROM users")
-        users = cur.fetchall()
         cur.close()
-        return render_template('home.html', username=username, users=users)
-    else:
-        return redirect(url_for('login'))
+
+    return render_template('register.html')
 
 # ==========================
 # ROUTE: REKOMENDASI BAND
 # ==========================
 @app.route('/bands')
 def bands():
-    """Langsung render tanpa data dari Python"""
+    """Halaman rekomendasi band"""
+    if 'is_logged_in' not in session:
+        flash("Silakan login untuk melihat rekomendasi band.", "warning")
+        return redirect(url_for('login'))
     return render_template('bands.html')
 
 # ==========================
@@ -94,10 +112,9 @@ def bands():
 @app.route('/logout')
 def logout():
     """Logout pengguna"""
-    session.pop('is_logged_in', None)
-    session.pop('username', None)
+    session.clear()
     flash('Anda telah logout.', 'info')
-    return redirect(url_for('index'))  # logout kembali ke web awal
+    return redirect(url_for('home'))
 
 # ==========================
 # MAIN

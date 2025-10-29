@@ -3,22 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Spotify Members - Home</title>
+    <title>Spotipi Members - Home</title>
     <link rel="stylesheet" href="../static/styles.css" />
   </head>
   <body>
     <header>
-<header>
-  <h1>Spotipi Members</h1>
-  <p>Tidak di endorse</p>
-  <nav>
-    <a href="{{ url_for('login') }}"><button>Login</button></a>
-    <a href="{{ url_for('bands') }}"><button>Band Recommendations</button></a>
-  </nav>
-</header>
-
+      <h1>Spotipi Members</h1>
+      <p>Tidak di endorse</p>
+      <nav>
+        {% if session.is_logged_in %}
+        <a href="{{ url_for('logout') }}"><button>Logout</button></a>
+        <a href="{{ url_for('bands') }}"
+          ><button>Band Recommendations</button></a
+        >
+        {% else %}
+        <a href="{{ url_for('login') }}"><button>Login</button></a>
+        <a href="{{ url_for('register') }}"><button>Register</button></a>
+        {% endif %}
+      </nav>
+    </header>
 
     <main>
+      {% if session.is_logged_in %}
       <h2>Recommended Songs for Members</h2>
       <div class="recommendations">
         <div
@@ -32,6 +38,7 @@
           <h3>No One Heard</h3>
           <p>Declan McKenna</p>
         </div>
+
         <div
           class="song-card"
           onclick="playSong('It\'s Not Living', 'The 1975')"
@@ -43,6 +50,7 @@
           <h3>It's Not Living</h3>
           <p>The 1975</p>
         </div>
+
         <div
           class="song-card"
           onclick="playSong('A Sorrowful Reunion', 'Reality Club')"
@@ -56,21 +64,26 @@
         </div>
       </div>
 
-      <h2>Choose Your Membership Plan</h2>
+      <h2>Your Membership Plan</h2>
       <div class="plans">
-        <div class="plan" onclick="selectPlan('Premium')">
-          <h3>Premium Plan</h3>
-          <p>Ad-free music, unlimited skips, high quality.</p>
-        </div>
-        <div class="plan" onclick="selectPlan('Family')">
-          <h3>Family Plan</h3>
-          <p>Up to 6 accounts, family mix, ad-free.</p>
-        </div>
+        <!-- <div class="plan" onclick="selectPlan('Premium')">
+            <h3>Premium Plan</h3>
+            <p>Ad-free music, unlimited skips, high quality.</p>
+          </div>
+          <div class="plan" onclick="selectPlan('Family')">
+            <h3>Family Plan</h3>
+            <p>Up to 6 accounts, family mix, ad-free.</p>
+          </div> -->
         <div class="plan" onclick="selectPlan('Student')">
           <h3>Student Plan</h3>
           <p>Discounted premium for students.</p>
         </div>
       </div>
+
+      {% else %}
+      <h2>Selamat datang di Spotipi Members 🎶</h2>
+      <p>Login untuk melihat rekomendasi lagu dan fitur eksklusif lainnya.</p>
+      {% endif %}
     </main>
 
     <footer>
