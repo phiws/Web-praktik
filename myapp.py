@@ -1,18 +1,12 @@
-# ==========================
-# IMPORT LIBRARY
-# ==========================
 from flask import Flask, render_template, session, request, redirect, url_for, flash
 from flask_mysqldb import MySQL
 
-# ==========================
 # INISIALISASI APP
-# ==========================
 app = Flask(__name__)
 app.secret_key = '!@#$%'
 
-# ==========================
-# KONFIGURASI DATABASE
-# ==========================
+
+# DATABASE
 app.config['MYSQL_HOST'] = 'localhost'
 app.config['MYSQL_USER'] = 'root'
 app.config['MYSQL_PASSWORD'] = ''
@@ -21,9 +15,7 @@ app.config['MYSQL_DB'] = 'flaskmysql'
 # INISIALISASI MYSQL
 mysql = MySQL(app)
 
-# ==========================
 # ROUTE: HALAMAN UTAMA
-# ==========================
 @app.route('/')
 def home():
     """Halaman utama sebelum login"""
@@ -33,9 +25,8 @@ def home():
 def index():
     return render_template('index.html')
 
-# ==========================
+
 # ROUTE: LOGIN
-# ==========================
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     """Proses login pengguna"""
@@ -58,16 +49,15 @@ def login():
 
     return render_template('login.html')
 
-# ==========================
+
 # ROUTE: REGISTER
-# ==========================
-@app.route('/register', methods=['GET', 'POST'])
+@app.route('/register', methods = ['GET', 'POST'])
 def register():
     """Form registrasi akun baru"""
     if request.method == 'POST':
-        username = request.form['username']
-        email = request.form['email']
-        password = request.form['password']
+        username = request.form ['username']
+        email = request.form ['email']
+        password = request.form ['password']
 
         # Validasi: Pastikan password angka saja
         if not password.isdigit():
@@ -95,9 +85,8 @@ def register():
 
     return render_template('register.html')
 
-# ==========================
+
 # ROUTE: REKOMENDASI BAND
-# ==========================
 @app.route('/bands')
 def bands():
     """Halaman rekomendasi band"""
@@ -106,9 +95,8 @@ def bands():
         return redirect(url_for('login'))
     return render_template('bands.html')
 
-# ==========================
+
 # ROUTE: LOGOUT
-# ==========================
 @app.route('/logout')
 def logout():
     """Logout pengguna"""
@@ -116,8 +104,7 @@ def logout():
     flash('Anda telah logout.', 'info')
     return redirect(url_for('home'))
 
-# ==========================
+
 # MAIN
-# ==========================
 if __name__ == '__main__':
     app.run(debug=True)
