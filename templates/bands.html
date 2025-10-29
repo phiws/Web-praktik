@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Band Recommendations</title>
+    <title>Band Recommendations</title>
     <link
       rel="stylesheet"
       href="{{ url_for('static', filename='styles.css') }}"
@@ -11,20 +11,20 @@
   </head>
   <body>
     <header>
-      <h1>My Favorite Band Recommendations</h1>
+      <h1>Spopipi band</h1>
       <nav>
         <a href="{{ url_for('index') }}"><button>Home</button></a>
       </nav>
     </header>
 
     <main>
-      <h2>Recommended Bands</h2>
+      <h2>My Gua Recommendations</h2>
 
       <!-- Tombol Band -->
       <div class="band-buttons">
         <button onclick="showSongs('arctic')">The marias</button>
-        <button onclick="showSongs('1975')">The 1975</button>
-        <button onclick="showSongs('reality')">Reality Club</button>
+        <button onclick="showSongs('1975')">Tv girl</button>
+        <button onclick="showSongs('reality')">Wave to Earth</button>
       </div>
 
       <!-- Area Top Lagu -->
@@ -35,7 +35,7 @@
     </main>
 
     <footer>
-      <p>&copy; 2025 Spotify Members. Created by You 🎶</p>
+      <p>&copy;Spopipi Members🎶</p>
     </footer>
 
     <script>
@@ -46,12 +46,12 @@
           list: ["Heavy", "Siena", "Nobody New"],
         },
         1975: {
-          name: "Mac DeMarco",
-          list: ["My kind of woman", "No one heart", "Moonlight on the river"],
+          name: "Tv girl",
+          list: ["Not allowed", "The blonde", "Blue hair"],
         },
         reality: {
-          name: "Reality Club",
-          list: ["A Sorrowful Reunion", "Elastic Hearts", "Alexandra"],
+          name: "Wave to Earth",
+          list: ["Bonfire", "Love", "Seasons"],
         },
       };
 

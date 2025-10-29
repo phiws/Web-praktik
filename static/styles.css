@@ -76,6 +76,8 @@ footer {
   bottom: 0;
   width: 100%;
 }
+
+/* BAGIAN UNTUK LAGU */
 .recommendations {
   display: flex;
   justify-content: center;
@@ -110,6 +112,7 @@ footer {
   color: #ccc;
 }
 
+/* STYLE UMUM */
 body {
   background-color: #0d0d0d;
   color: white;
@@ -153,6 +156,7 @@ button:hover {
   margin-top: 15px;
 }
 
+/* BAGIAN PLAN  */
 .plan {
   background-color: #181818;
   border: 2px solid #333;
@@ -173,12 +177,14 @@ button:hover {
   box-shadow: 0 0 10px #1db954;
 }
 
+/* === BAGIAN BAND === */
 .bands {
   display: flex;
   gap: 20px;
   flex-wrap: wrap;
 }
 
+/* Kartu band */
 .band-card {
   background-color: #181818;
   border: 2px solid #333;
@@ -195,6 +201,7 @@ button:hover {
   border-color: #1db954;
 }
 
+/* Daftar lagu milik band */
 .band-songs {
   margin-top: 20px;
   background-color: #101010;
@@ -217,8 +224,7 @@ button:hover {
   transform: translateX(5px);
 }
 
-/* band css */
-/* Tambahan styling ringan */
+/* Tombol band */
 .band-buttons {
   display: flex;
   justify-content: center;
@@ -242,12 +248,13 @@ button:hover {
   background-color: #169e44;
 }
 
+/* Daftar lagu spesifik (ketika tombol diklik) */
 .song-list {
   margin-top: 25px;
   background-color: #111;
   padding: 20px;
   border-radius: 12px;
-  display: none;
+  display: none; /* awalnya disembunyikan, muncul dengan JS */
   max-width: 400px;
   margin-left: auto;
   margin-right: auto;
