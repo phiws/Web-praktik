@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kelola Langganan - PlayStation Member</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles_ps.css') }}"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>Kelola Langganan PS Plus Anda 💳</h1>
+      <nav>
+        <a href="{{ url_for('home') }}"><button>Beranda</button></a>
+        <a href="{{ url_for('games') }}"><button>Daftar Game</button></a>
+        <a href="{{ url_for('logout') }}"><button>Logout</button></a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="manage-container">
+        <h2>Detail Langganan</h2>
+        <div class="subscription-details">
+          <p>
+            <strong>Tier Saat Ini:</strong>
+            <span class="status-level">⭐ Premium Tier</span>
+          </p>
+          <p><strong>Biaya Bulanan:</strong> Rp 99.000</p>
+          <p>
+            <strong>Tanggal Pembayaran Berikutnya:</strong> 12 Desember 2026
+          </p>
+          <p><strong>Metode Pembayaran:</strong> Kartu Kredit (**** 1234)</p>
+        </div>
+
+        <hr />
+
+        <h2>Aksi Cepat</h2>
+        <p>
+          Pilih aksi yang ingin Anda lakukan terkait langganan PS Plus Anda.
+        </p>
+
+        <div class="action-buttons">
+          <a
+            href="{{ url_for('subscription_action', action='renew') }}"
+            onclick="return confirm('Apakah Anda yakin ingin memperpanjang langganan? (Simulasi)')"
+          >
+            <button class="btn-action renew">Perpanjang Sekarang</button>
+          </a>
+
+          <a
+            href="{{ url_for('subscription_action', action='cancel') }}"
+            onclick="return confirm('Peringatan: Pembatalan akan membatasi akses multiplayer online Anda. Apakah Anda yakin? (Simulasi)')"
+          >
+            <button class="btn-action cancel">Batalkan Langganan</button>
+          </a>
+        </div>
+
+        <hr />
+
+        <p class="note">
+          Untuk mengubah metode pembayaran atau beralih Tier (Essential/Extra),
+          silakan hubungi Customer Support kami.
+        </p>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 PlayStation Member. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlayStaton Member - Beranda</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles_ps.css') }}"
+    />
+  </head>
+
+  <body>
+    <header>
+      <h1>🎮 PlaySaton Member 🌟</h1>
+      <p>Akses game eksklusif, fitur, dan penawaran terbaik dari PlaySaton!</p>
+
+      <nav>
+        <a href="{{ url_for('about') }}"><button>Tentang Kami</button></a>
+        {% if session.is_logged_in %}
+        <a href="{{ url_for('games') }}"><button>Daftar Game</button></a>
+        <a href="{{ url_for('logout') }}"><button>Logout</button></a>
+        {% else %}
+        <a href="{{ url_for('login') }}"><button>Login</button></a>
+        <a href="{{ url_for('register') }}"><button>Register</button></a>
+        {% endif %}
+      </nav>
+    </header>
+
+    <main>
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %}
+      <div class="flash-messages">
+        {% for category, message in messages %}
+        <p class="{{ category }}">{{ message }}</p>
+        {% endfor %}
+      </div>
+      {% endif %} {% endwith %} {% if session.is_logged_in %}
+      <!-- DASHBOARD MEMBER -->
+      <section class="member-dashboard">
+        <h2>Dashboard Member, {{ session.username }}!</h2>
+
+        <div class="card-section">
+          <div class="dashboard-card status-card">
+            <h3>Status PS Plus Anda</h3>
+            <p class="status-level">⭐ Premium Tier</p>
+            <p>Berakhir pada: 12/12/2026</p>
+            <a href="{{ url_for('manage_subscription') }}" class="btn-renew"
+              >Kelola Langganan</a
+            >
+          </div>
+        </div>
+      </section>
+
+      {% else %}
+      <!-- BERANDA TAMU -->
+      <section class="hero">
+        <h2>Bergabunglah dengan PS Member!</h2>
+        <p>
+          Dapatkan akses ke koleksi game terbaik, diskon, dan multiplayer
+          online.
+        </p>
+        <a href="{{ url_for('register') }}">
+          <button class="primary-btn">Daftar Sekarang</button>
+        </a>
+      </section>
+
+      <section class="comparison-section">
+        <h2>Bandingkan Keuntungan Keanggotaan 💰</h2>
+        <table class="pricing-table">
+          <thead>
+            <tr>
+              <th>Fitur</th>
+              <th>Bukan Member (Gratis)</th>
+              <th>Member PS Plus (Premium)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Akses Multiplayer Online</td>
+              <td>❌ Tidak Termasuk</td>
+              <td>✅ Termasuk</td>
+            </tr>
+            <tr>
+              <td>Harga Bulanan</td>
+              <td>Gratis</td>
+              <td>Rp 99.000 / Bulan</td>
+            </tr>
+            <tr>
+              <td>Akses Game Gratis Bulanan</td>
+              <td>❌ Tidak</td>
+              <td>✅ 2–3 Game Eksklusif</td>
+            </tr>
+            <tr>
+              <td>Diskon Eksklusif PS Store</td>
+              <td>Minimal</td>
+              <td>✅ Diskon Tambahan</td>
+            </tr>
+            <tr>
+              <td>Penyimpanan Cloud Game Save</td>
+              <td>Hanya Lokal</td>
+              <td>✅ 100GB Cloud Storage</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td>Aksi</td>
+              <td>
+                <a href="{{ url_for('register') }}" class="action-link">
+                  <button class="btn-free">Daftar Akun Gratis</button>
+                </a>
+              </td>
+              <td>
+                <a href="{{ url_for('register') }}" class="action-link">
+                  <button class="btn-premium">Gabung Member Sekarang</button>
+                </a>
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+
+      <section class="features">
+        <h3>Keuntungan Member</h3>
+        <ul>
+          <li>Akses Gratis Game Bulanan</li>
+          <li>Diskon Eksklusif</li>
+          <li>Multiplayer Online</li>
+        </ul>
+      </section>
+      {% endif %}
+    </main>
+
+    <footer>
+      <p>&copy; 2025 PlaySaton Member. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

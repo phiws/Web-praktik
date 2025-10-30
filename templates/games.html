@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daftar Game - PS Member</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles_ps.css') }}"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>Daftar Game 🏆</h1>
+      <nav>
+        <a href="{{ url_for('home') }}"><button>Beranda</button></a>
+        <a href="{{ url_for('about') }}"><button>Tentang Kami</button></a>
+        <a href="{{ url_for('logout') }}"><button>Logout</button></a>
+      </nav>
+    </header>
+
+    <main>
+      <h2>Halo, {{ username }}! Pilihan Game Anda:</h2>
+
+      <div class="game-categories">
+        <button onclick="showGames('ps5')">PS5 Hits</button>
+        <button onclick="showGames('free')">Game Gratis Bulan Ini</button>
+        <button onclick="showGames('rpg')">RPG Klasik</button>
+      </div>
+
+      <div id="gameDisplay" class="game-list-container">
+        <h3 id="categoryName">Pilih Kategori di Atas</h3>
+        <ul id="gameList">
+          <li>
+            Klik salah satu tombol di atas untuk menampilkan daftar game
+            eksklusif!
+          </li>
+        </ul>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 PlaySaton Member. Enjoy your games!</p>
+    </footer>
+
+    <script>
+      // Data Game berdasarkan kategori (Maksimal 5 per kategori)
+      const gameData = {
+        ps5: {
+          name: "PS5 Hits (Wajib Coba!)",
+          list: [
+            "Elden Ring",
+            "Spider-Man 2",
+            "God of War Ragnarök",
+            "Demon's Souls Remake",
+            "Horizon Forbidden West",
+          ],
+        },
+        free: {
+          name: "Game Gratis Bulan Ini",
+          list: [
+            "EA Sports FC 24",
+            "Tunic",
+            "Destiny 2: Lightfall",
+            "Need for Speed Unbound",
+            "The Crew 2",
+          ],
+        },
+        rpg: {
+          name: "RPG Klasik Terbaik",
+          list: [
+            "Final Fantasy VII Remake",
+            "Persona 5 Royal",
+            "The Witcher 3",
+            "NieR: Automata",
+            "Dragon Quest XI S",
+          ],
+        },
+      };
+
+      function showGames(categoryKey) {
+        const category = gameData[categoryKey];
+        const gameList = document.getElementById("gameList");
+        const categoryName = document.getElementById("categoryName");
+        const display = document.getElementById("gameDisplay");
+
+        // Bersihkan isi sebelumnya
+        gameList.innerHTML = "";
+        categoryName.textContent = category.name;
+
+        // Tampilkan game-game
+        category.list.forEach((game) => {
+          const li = document.createElement("li");
+          li.textContent = game;
+          gameList.appendChild(li);
+        });
+
+        // Tampilkan area daftar game
+        display.style.display = "block";
+      }
+    </script>
+  </body>
+</html>

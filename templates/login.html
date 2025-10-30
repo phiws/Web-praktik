@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - PlaySaton Member</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles_ps.css') }}"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>🎮 PlaySaton Member 🌟</h1>
+    </header>
+
+    <main>
+      <div class="form-container">
+        <h2>Login Member</h2>
+        <form method="POST" action="{{ url_for('login') }}">
+          <input type="email" name="email" placeholder="Email" required />
+          <input
+            type="password"
+            name="password"
+            placeholder="Password (Angka Saja)"
+            required
+          />
+          <button type="submit">Login</button>
+        </form>
+
+        {% with messages = get_flashed_messages(with_categories=true) %} {% if
+        messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+          <p class="{{ category }}">{{ message }}</p>
+          {% endfor %}
+        </div>
+        {% endif %} {% endwith %}
+
+        <div class="back-btn">
+          <a href="{{ url_for('home') }}"><button>Kembali ke home</button></a>
+          <a href="{{ url_for('register') }}"
+            ><button>Belum punya akun? Register</button></a
+          >
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
