@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
@@ -99,5 +99,97 @@
         display.style.display = "block";
       }
     </script>
+  </body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daftar Game - PlayStation Member</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles_ps.css') }}"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>🎮 Koleksi Game PlayStation</h1>
+      <nav>
+        <a href="{{ url_for('home') }}"><button>Beranda</button></a>
+        <a href="{{ url_for('manage_subscription') }}"
+          ><button>Langganan</button></a
+        >
+        <a href="{{ url_for('logout') }}"><button>Logout</button></a>
+      </nav>
+    </header>
+
+    <main>
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %}
+      <div class="flash-messages">
+        {% for category, message in messages %}
+        <p class="{{ category }}">{{ message }}</p>
+        {% endfor %}
+      </div>
+      {% endif %} {% endwith %}
+
+      <h2>Halo, {{ username }} 👋</h2>
+
+      {% if is_premium %}
+      <p class="status-premium">
+        💎 Status: <strong>Premium Member</strong> — Nikmati semua game!
+      </p>
+      {% else %}
+      <p class="status-free">
+        ⚙️ Status: <strong>Belum Premium</strong> — Hanya game gratis tersedia.
+      </p>
+      <p>
+        Ingin main *God of War*, *Spider-Man 2*, dan *Final Fantasy XVI*?
+        <a href="{{ url_for('manage_subscription') }}" class="upgrade-link">
+          Upgrade Sekarang 💳
+        </a>
+      </p>
+      {% endif %}
+
+      <section class="game-list">
+        <h3>🎮 Game Gratis</h3>
+        <ul>
+          {% for game in free_games %}
+          <li>
+            <div
+              class="game-placeholder {{ game.title | lower | replace(' ', '-') }}"
+            >
+              {{ game.title }}
+            </div>
+            <span class="badge free">Gratis</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      {% if is_premium %}
+      <section class="game-list">
+        <h3>💎 Game Premium</h3>
+        <ul>
+          {% for game in premium_games %}
+          <li>
+            <div
+              class="game-placeholder {{ game.title | lower | replace(' ', '-') }}"
+            >
+              {{ game.title }}
+            </div>
+            <span class="badge premium">Premium</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    </main>
+
+    <footer>
+      <p>&copy; 2025 PlayStation Member. All rights reserved.</p>
+    </footer>
   </body>
 </html>

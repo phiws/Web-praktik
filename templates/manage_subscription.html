@@ -22,6 +22,7 @@
     <main>
       <div class="manage-container">
         <h2>Detail Langganan</h2>
+
         <div class="subscription-details">
           <p>
             <strong>Tier Saat Ini:</strong>
@@ -29,9 +30,41 @@
           </p>
           <p><strong>Biaya Bulanan:</strong> Rp 99.000</p>
           <p>
-            <strong>Tanggal Pembayaran Berikutnya:</strong> 12 Desember 2026
+            <strong>Tanggal Pembayaran Berikutnya:</strong>
+            <span>12 Desember 2026</span>
           </p>
-          <p><strong>Metode Pembayaran:</strong> Kartu Kredit (**** 1234)</p>
+          <p>
+            <strong>Metode Pembayaran:</strong>
+          </p>
+
+          <!-- 🔹 Logo Metode Pembayaran -->
+          <div class="payment-methods">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg"
+              alt="Visa"
+              class="pay-logo"
+            />
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg"
+              alt="MasterCard"
+              class="pay-logo"
+            />
+            <img
+              src="https://upload.wikimedia.org/wikipedia/id/5/55/Logo_dana_blue.svg"
+              alt="DANA"
+              class="pay-logo"
+            />
+            <img
+              src="https://upload.wikimedia.org/wikipedia/id/5/5e/GoPay_logo.svg"
+              alt="GoPay"
+              class="pay-logo"
+            />
+            <img
+              src="https://upload.wikimedia.org/wikipedia/id/0/04/OVO_Logo.svg"
+              alt="OVO"
+              class="pay-logo"
+            />
+          </div>
         </div>
 
         <hr />
@@ -43,18 +76,21 @@
 
         <div class="action-buttons">
           <a
-            href="{{ url_for('subscription_action', action='renew') }}"
-            onclick="return confirm('Apakah Anda yakin ingin memperpanjang langganan? (Simulasi)')"
+            href="{{ url_for('subscribe') }}"
+            onclick="return confirm('Apakah Anda yakin ingin memperpanjang langganan selama 30 hari?')"
           >
             <button class="btn-action renew">Perpanjang Sekarang</button>
           </a>
 
-          <a
-            href="{{ url_for('subscription_action', action='cancel') }}"
-            onclick="return confirm('Peringatan: Pembatalan akan membatasi akses multiplayer online Anda. Apakah Anda yakin? (Simulasi)')"
+          <form
+            action="{{ url_for('unsubscribe') }}"
+            method="POST"
+            onsubmit="return confirm('Anda yakin ingin membatalkan langganan?')"
           >
-            <button class="btn-action cancel">Batalkan Langganan</button>
-          </a>
+            <button type="submit" class="btn-action cancel">
+              Batalkan Langganan
+            </button>
+          </form>
         </div>
 
         <hr />

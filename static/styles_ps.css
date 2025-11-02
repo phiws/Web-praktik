@@ -237,6 +237,19 @@ footer {
   margin: 30px 0;
 }
 
+.primary-btn {
+  background-color: #ffc400;
+  color: #000d1e;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  text-decoration: none;
+  display: inline-block;
+}
+
 /* Tambahkan kode ini di styles_ps.css Anda: */
 
 /* === PERBANDINGAN HARGA (PRICING TABLE) === */
@@ -268,19 +281,11 @@ footer {
   font-size: 1.1em;
 }
 
-.pricing-table tbody tr:nth-child(even) {
-  background-color: #001a35; /* Warna baris genap */
-}
-
-.pricing-table tbody tr:nth-child(odd) {
-  background-color: #001f3f; /* Warna baris ganjil */
-}
-
 /* Penekanan pada Kolom Premium */
 .pricing-table td:last-child {
   font-weight: bold;
   color: #ffc400; /* Warna kuning untuk fitur premium */
-  background-color: #00254d;
+  background-color: #001f3f;
 }
 
 .pricing-table td:first-child {
@@ -293,38 +298,10 @@ footer {
 .pricing-table td .action-link {
   text-decoration: none;
 }
-.pricing-table td .btn-free {
-  background-color: #333;
-  padding: 8px 15px;
-}
-.pricing-table td .btn-premium {
-  background-color: #ffc400;
-  color: black;
-  padding: 8px 15px;
-  font-weight: bold;
-}
-.pricing-table td .btn-free:hover {
-  background-color: #555;
-}
-.pricing-table td .btn-premium:hover {
-  background-color: #ffdb58;
-}
 
 /* Footer Tabel (Aksi) */
 .pricing-table tfoot td {
   border-top: 2px solid #ffc400;
-}
-
-/* Tambahkan kode ini di bagian DASHBOARD SETELAH LOGIN di styles_ps.css: */
-
-/* ... (Kode CSS sebelumnya) ... */
-
-/* === DASHBOARD SETELAH LOGIN === */
-
-/* ... (Kode CSS sebelumnya) ... */
-
-.game-item {
-  /* ... */
 }
 
 /* Ganti tag IMG dengan DIV placeholder berwarna solid */
@@ -420,4 +397,192 @@ footer {
   border-top: 1px dashed #002b55;
   padding-top: 15px;
   margin-top: 20px;
+}
+
+/* === GAME LIST PAGE === */
+.status-premium {
+  color: #00ff99;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.status-free {
+  color: #ff9800;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.upgrade-link {
+  color: #ffc400;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.game-list {
+  background-color: #001f3f;
+  border-radius: 12px;
+  padding: 30px;
+  width: 80%;
+  max-width: 700px;
+  margin: 30px auto;
+  box-shadow: 0 0 20px rgba(0, 55, 145, 0.5);
+}
+
+.game-list h3 {
+  color: #ffc400;
+  font-size: 1.5em;
+  margin-bottom: 15px;
+}
+
+.game-list ul {
+  list-style: none;
+  padding: 0;
+}
+
+.game-list li {
+  background-color: #002b55;
+  border-radius: 8px;
+  margin: 10px 0;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.badge {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 0.9em;
+}
+
+.badge.free {
+  background-color: #4caf50;
+  color: white;
+}
+
+.badge.premium {
+  background-color: #ffc400;
+  color: black;
+}
+
+/* === PREMIUM GAME GRID (PERBAIKAN) === */
+.premium-games {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.premium-games h2 {
+  color: #ffc400;
+  margin-bottom: 25px;
+  font-size: 1.8em;
+  text-shadow: 0 0 8px rgba(255, 196, 0, 0.6);
+}
+
+/* Grid lebih rapat & proporsional */
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 15px; /* jarak antar kartu diperkecil */
+  justify-items: center;
+  max-width: 900px;
+  margin: auto;
+}
+
+/* Ukuran kartu game lebih besar & menarik */
+.game-card {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  height: 380px;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0, 55, 145, 0.7);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.game-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(255, 196, 0, 0.8);
+}
+
+/* Gambar lebih terang & jelas */
+.game-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(75%);
+  transition: filter 0.3s ease;
+}
+
+.game-card:hover img {
+  filter: brightness(100%);
+}
+
+/* Overlay teks lebih besar dan kontras */
+.overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  padding: 15px;
+  text-align: center;
+}
+
+.overlay h3 {
+  font-size: 1.2em;
+  margin-bottom: 10px;
+  color: #ffc400;
+}
+
+/* Tombol Play dan status kunci */
+.btn-play {
+  background: #1e90ff;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.95em;
+  transition: 0.3s;
+}
+
+.btn-play:hover {
+  background: #00a2ff;
+  transform: translateY(-2px);
+}
+
+.locked {
+  color: #ccc;
+  font-size: 0.95em;
+  font-style: italic;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+/* === PAYMENT METHODS SECTION === */
+.payment-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.pay-logo {
+  width: 70px;
+  height: auto;
+  background-color: white;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 55, 145, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pay-logo:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(255, 196, 0, 0.8);
 }

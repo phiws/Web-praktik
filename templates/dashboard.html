@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Kelola Langganan</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles_ps.css') }}"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>Halo, {{ username }}</h1>
+    </header>
+
+    <main class="manage-container">
+      {% if subscribed == 1 %}
+      <p>Status: <strong>✅ Aktif</strong></p>
+      <p>Mulai: {{ start }}</p>
+      <p>Berlaku hingga: {{ end }}</p>
+      <form action="{{ url_for('unsubscribe') }}" method="post">
+        <button class="btn-action cancel" type="submit">
+          Berhenti Langganan
+        </button>
+      </form>
+      {% else %}
+      <p>Status: <strong>❌ Tidak aktif</strong></p>
+      <form action="{{ url_for('subscribe') }}" method="post">
+        <button class="btn-action renew" type="submit">
+          Langganan Sekarang
+        </button>
+      </form>
+      {% endif %}
+
+      <a href="{{ url_for('games') }}"><button>Kembali ke Game</button></a>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 PlayStation Member</p>
+    </footer>
+  </body>
+</html>

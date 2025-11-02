@@ -1,138 +1,206 @@
 from flask import Flask, render_template, session, request, redirect, url_for, flash
 from flask_mysqldb import MySQL
+from datetime import date, timedelta
 
-# INISIALISASI APP
 app = Flask(__name__)
-# Ganti dengan secret key yang lebih aman di lingkungan produksi
 app.secret_key = 'playstation_member_secret_key!@#$%'
 
+# ======================
 # KONFIGURASI DATABASE
-# Pastikan Anda telah membuat database 'playstation_db' dan tabel 'users'
-app.config['MYSQL_HOST'] = 'localhost'
-app.config['MYSQL_USER'] = 'root'
-app.config['MYSQL_PASSWORD'] = ''
-app.config['MYSQL_DB'] = 'playstation_db' 
-
-# INISIALISASI MYSQL
+# ======================
+app.config.update(
+    MYSQL_HOST='localhost',
+    MYSQL_USER='root',
+    MYSQL_PASSWORD='',
+    MYSQL_DB='playstation_db'
+)
 mysql = MySQL(app)
 
-# ROUTE: HALAMAN UTAMA (Beranda/Landing Page)
+# ======================
+# ROUTE DASAR
+# ======================
 @app.route('/')
 def home():
-    """Halaman utama sebelum login"""
     return render_template('home.html')
 
-# ROUTE: TENTANG KAMI
+
 @app.route('/about')
 def about():
-    """Halaman tentang kami, Visi & Misi"""
     return render_template('about.html')
 
-# ROUTE: LOGIN
-@app.route('/login', methods=['GET', 'POST'])
-def login():
-    """Proses login pengguna"""
-    if request.method == 'POST':
-        email = request.form['email']
-        passwd = request.form['password']
 
-        cur = mysql.connection.cursor()
-        cur.execute("SELECT id, username, email, password FROM users WHERE email = %s AND password = %s", (email, passwd))
-        result = cur.fetchone()
-        cur.close()
-
-        if result:
-            session['is_logged_in'] = True
-            session['username'] = result[1]
-            flash(f'Login berhasil! Selamat datang, {result[1]}', 'success')
-            return redirect(url_for('games'))
-        else:
-            flash('Email atau password salah!', 'danger')
-
-    return render_template('login.html')
-
-# ROUTE: REGISTER
-@app.route('/register', methods = ['GET', 'POST'])
+# ======================
+# REGISTER
+# ======================
+@app.route('/register', methods=['GET', 'POST'])
 def register():
-    """Form registrasi akun baru"""
     if request.method == 'POST':
-        username = request.form ['username']
-        email = request.form ['email']
-        password = request.form ['password']
-
-        # Validasi: Pastikan password angka saja (hanya untuk demo)
-        if not password.isdigit():
-            flash("Password harus berupa angka (hanya untuk demo)!", "danger")
-            return redirect(url_for('register'))
+        username = request.form['username'].strip()
+        email = request.form['email'].strip().lower()
+        password = request.form['password']
 
         cur = mysql.connection.cursor()
-        cur.execute("SELECT * FROM users WHERE email = %s", (email,))
+        cur.execute("SELECT id FROM users WHERE email = %s", (email,))
         existing = cur.fetchone()
 
         if existing:
-            flash("Email sudah terdaftar.", "danger")
+            flash('Email sudah digunakan. Silakan gunakan email lain.', 'danger')
+            cur.close()
         else:
+            # Simpan password langsung tanpa hash
             cur.execute(
-                "INSERT INTO users (username, email, password) VALUES (%s, %s, %s)",
+                "INSERT INTO users (username, email, password, is_subscribed) VALUES (%s, %s, %s, 0)",
                 (username, email, password)
             )
             mysql.connection.commit()
-            flash("Pendaftaran berhasil! Silakan login.", "success")
+            cur.close()
+            flash('Pendaftaran berhasil! Silakan login.', 'success')
             return redirect(url_for('login'))
-
-        cur.close()
 
     return render_template('register.html')
 
-# ROUTE: LOGOUT
+
+# ======================
+# LOGIN
+# ======================
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        email = request.form['email'].strip().lower()
+        passwd = request.form['password']
+
+        cur = mysql.connection.cursor()
+        cur.execute("SELECT id, username, email, password, is_subscribed FROM users WHERE email = %s", (email,))
+        user = cur.fetchone()
+        cur.close()
+
+        if user:
+            stored_pass = user[3]
+            if stored_pass == passwd:  # langsung cocokkan tanpa hash
+                session.clear()
+                session['is_logged_in'] = True
+                session['username'] = user[1]
+                session['is_subscribed'] = bool(user[4])
+                flash(f'Selamat datang kembali, {user[1]}!', 'success')
+                return redirect(url_for('home'))
+        flash('Email atau password salah.', 'danger')
+
+    return render_template('login.html')
+
+
+# ======================
+# LOGOUT
+# ======================
 @app.route('/logout')
 def logout():
-    """Logout pengguna"""
     session.clear()
     flash('Anda telah logout.', 'info')
     return redirect(url_for('home'))
 
-# ROUTE: DAFTAR GAMES/KONTEN UTAMA MEMBER
+
+# ======================
+# HALAMAN GAME
+# ======================
 @app.route('/games')
 def games():
-    """Halaman daftar game (memerlukan login)"""
     if not session.get('is_logged_in'):
-        flash("Silakan login untuk melihat daftar game eksklusif.", "warning")
+        flash('Silakan login untuk melihat daftar game.', 'warning')
         return redirect(url_for('login'))
-    
-    user = session.get('username', 'Member') 
-    return render_template('games.html', username=user)
+
+    is_premium = session.get('is_subscribed', False)
+
+    free_games = [
+        {"title": "Rocket League", "type": "Gratis"},
+        {"title": "Astro’s Playroom", "type": "Gratis"},
+        {"title": "Fall Guys", "type": "Gratis"},
+    ]
+
+    premium_games = [
+        {"title": "God of War Ragnarök", "type": "Premium"},
+        {"title": "Spider-Man 2", "type": "Premium"},
+        {"title": "Final Fantasy XVI", "type": "Premium"},
+    ]
+
+    return render_template('games.html',
+                           username=session['username'],
+                           is_premium=is_premium,
+                           free_games=free_games,
+                           premium_games=premium_games)
 
 
-# Tambahkan kode ini di app.py Anda:
-# ROUTE: KELOLA LANGGANAN
+# ======================
+# KELOLA LANGGANAN
+# ======================
 @app.route('/manage-subscription')
 def manage_subscription():
-    """Halaman untuk mengelola status langganan member (memerlukan login)"""
     if not session.get('is_logged_in'):
-        flash("Silakan login untuk mengelola langganan Anda.", "warning")
+        flash('Silakan login untuk mengelola langganan.', 'warning')
         return redirect(url_for('login'))
-        
-    return render_template('manage_subscription.html')
 
-# ROUTE: SIMULASI AKSI LANGGANAN (misalnya: Perpanjang/Batalkan)
-@app.route('/subscription-action/<action>')
-def subscription_action(action):
-    """Simulasi pemrosesan aksi langganan"""
+    cur = mysql.connection.cursor()
+    cur.execute("SELECT is_subscribed, subscription_start, subscription_end FROM users WHERE username = %s",
+                (session['username'],))
+    user = cur.fetchone()
+    cur.close()
+
+    if not user:
+        flash('Data pengguna tidak ditemukan. Silakan login ulang.', 'danger')
+        session.clear()
+        return redirect(url_for('login'))
+
+    return render_template('dashboard.html',
+                           username=session['username'],
+                           subscribed=user[0],
+                           start=user[1],
+                           end=user[2])
+
+
+# ======================
+# AKTIFKAN LANGGANAN
+# ======================
+@app.route('/subscribe', methods=['POST'])
+def subscribe():
     if not session.get('is_logged_in'):
         return redirect(url_for('login'))
-    
-    if action == 'cancel':
-        flash("Langganan Anda telah berhasil dibatalkan. Anda akan kehilangan akses premium setelah periode ini berakhir.", "info")
-    elif action == 'renew':
-        flash("Terima kasih! Langganan Anda telah berhasil diperpanjang untuk 12 bulan ke depan.", "success")
-    else:
-        flash("Aksi tidak valid.", "danger")
-        
-    # Setelah aksi, arahkan kembali ke Beranda atau halaman Kelola Langganan
-    return redirect(url_for('home'))
-    
 
-# MAIN
+    today = date.today()
+    next_month = today + timedelta(days=30)
+
+    cur = mysql.connection.cursor()
+    cur.execute("""
+        UPDATE users
+        SET is_subscribed=1, subscription_start=%s, subscription_end=%s
+        WHERE username=%s
+    """, (today, next_month, session['username']))
+    mysql.connection.commit()
+    cur.close()
+
+    session['is_subscribed'] = True
+    flash('Langganan Premium aktif selama 30 hari!', 'success')
+    return redirect(url_for('manage_subscription'))
+
+
+# ======================
+# BATALKAN LANGGANAN
+# ======================
+@app.route('/unsubscribe', methods=['POST'])
+def unsubscribe():
+    if not session.get('is_logged_in'):
+        return redirect(url_for('login'))
+
+    cur = mysql.connection.cursor()
+    cur.execute("""
+        UPDATE users
+        SET is_subscribed=0, subscription_start=NULL, subscription_end=NULL
+        WHERE username=%s
+    """, (session['username'],))
+    mysql.connection.commit()
+    cur.close()
+
+    session['is_subscribed'] = False
+    flash('Langganan dibatalkan.', 'info')
+    return redirect(url_for('manage_subscription'))
+
+
 if __name__ == '__main__':
     app.run(debug=True)

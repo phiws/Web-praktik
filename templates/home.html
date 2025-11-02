@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PlayStaton Member - Beranda</title>
+    <title>PlayStation Member - Beranda</title>
     <link
       rel="stylesheet"
       href="{{ url_for('static', filename='styles_ps.css') }}"
@@ -12,8 +12,10 @@
 
   <body>
     <header>
-      <h1>🎮 PlaySaton Member 🌟</h1>
-      <p>Akses game eksklusif, fitur, dan penawaran terbaik dari PlaySaton!</p>
+      <h1>🎮 PlayStation Member 🌟</h1>
+      <p>
+        Akses game eksklusif, fitur, dan penawaran terbaik dari PlayStation!
+      </p>
 
       <nav>
         <a href="{{ url_for('about') }}"><button>Tentang Kami</button></a>
@@ -38,18 +40,65 @@
       {% endif %} {% endwith %} {% if session.is_logged_in %}
       <!-- DASHBOARD MEMBER -->
       <section class="member-dashboard">
-        <h2>Dashboard Member, {{ session.username }}!</h2>
+        <h2>Selamat datang di PlayStation, {{ session.username }}!</h2>
 
         <div class="card-section">
           <div class="dashboard-card status-card">
-            <h3>Status PS Plus Anda</h3>
-            <p class="status-level">⭐ Premium Tier</p>
-            <p>Berakhir pada: 12/12/2026</p>
-            <a href="{{ url_for('manage_subscription') }}" class="btn-renew"
-              >Kelola Langganan</a
-            >
+            <h3>Jangan lupa perpanjang member kamu, {{ session.username }}!</h3>
+            <p>Nikmati game eksklusif di bawah ini 🎮</p>
           </div>
         </div>
+
+        <!-- GAME PREMIUM SECTION -->
+        <section class="premium-games">
+          <h2>🔥 Game Premium Eksklusif</h2>
+          <div class="game-grid">
+            <div class="game-card">
+              <img
+                src="https://i.pinimg.com/736x/dc/ad/bf/dcadbf12865e4df00d89d2e84e3344dd.jpg"
+                alt="God of War Ragnarök"
+              />
+              <div class="overlay">
+                <h3>God of War Ragnarök</h3>
+                {% if session.is_subscribed %}
+                <a href="{{ url_for('games') }}" class="btn-play">▶ Mainkan</a>
+                {% else %}
+                <p class="locked">🔒 Premium Only</p>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="game-card">
+              <img
+                src="https://i.pinimg.com/736x/58/31/c6/5831c61378872a1fe233b295fbf3140f.jpg"
+                alt="Spider-Man 2"
+              />
+              <div class="overlay">
+                <h3>Spider-Man 2</h3>
+                {% if session.is_subscribed %}
+                <a href="{{ url_for('games') }}" class="btn-play">▶ Mainkan</a>
+                {% else %}
+                <p class="locked">🔒 Premium Only</p>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="game-card">
+              <img
+                src="https://i.pinimg.com/736x/2c/3a/ee/2c3aee7a3bf1dd54956ccd7c9a24db9a.jpg"
+                alt="Final Fantasy XVI"
+              />
+              <div class="overlay">
+                <h3>Final Fantasy XVI</h3>
+                {% if session.is_subscribed %}
+                <a href="{{ url_for('games') }}" class="btn-play">▶ Mainkan</a>
+                {% else %}
+                <p class="locked">🔒 Premium Only</p>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </section>
       </section>
 
       {% else %}
@@ -102,21 +151,6 @@
               <td>✅ 100GB Cloud Storage</td>
             </tr>
           </tbody>
-          <tfoot>
-            <tr>
-              <td>Aksi</td>
-              <td>
-                <a href="{{ url_for('register') }}" class="action-link">
-                  <button class="btn-free">Daftar Akun Gratis</button>
-                </a>
-              </td>
-              <td>
-                <a href="{{ url_for('register') }}" class="action-link">
-                  <button class="btn-premium">Gabung Member Sekarang</button>
-                </a>
-              </td>
-            </tr>
-          </tfoot>
         </table>
       </section>
 
@@ -132,7 +166,7 @@
     </main>
 
     <footer>
-      <p>&copy; 2025 PlaySaton Member. All rights reserved.</p>
+      <p>&copy; 2025 PlayStation Member. All rights reserved.</p>
     </footer>
   </body>
 </html>
