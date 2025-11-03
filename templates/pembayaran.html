@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kelola Langganan - PlayStation Member</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles_ps.css') }}"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>Kelola Langganan PS Plus Anda 💳</h1>
+      <nav>
+        <a href="{{ url_for('home') }}"><button>Beranda</button></a>
+        <a href="{{ url_for('games') }}"><button>Daftar Game</button></a>
+        <a href="{{ url_for('logout') }}"><button>Logout</button></a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="manage-container">
+        <h2>Detail Langganan</h2>
+
+        <div class="subscription-row">
+          <div class="status-block">
+            <span class="status-label">Status:</span>
+            {% if subscribed %}
+            <span class="status-pill active">✅ Aktif</span>
+            {% else %}
+            <span class="status-pill inactive">❌ Tidak aktif</span>
+            {% endif %}
+          </div>
+
+          <div class="next-pay">
+            <strong>Tanggal Pembayaran Berikutnya:</strong>
+            <div class="next-pay-value">
+              {% if end %}{{ end }}{% else %}-{% endif %}
+            </div>
+          </div>
+        </div>
+
+        <hr />
+
+        {% if subscribed %}
+        <div class="subscribed-panel">
+          <p><strong>Tier:</strong> ⭐ Premium Tier</p>
+          <p><strong>Mulai:</strong> {{ start or '-' }}</p>
+          <p><strong>Berlaku hingga:</strong> {{ end or '-' }}</p>
+          <p>
+            <strong>Metode Pembayaran:</strong> {{ payment_method or 'Belum
+            diset' }}
+          </p>
+
+          <div class="action-buttons">
+            <form
+              action="{{ url_for('unsubscribe') }}"
+              method="POST"
+              onsubmit="return confirm('Anda yakin ingin membatalkan langganan?')"
+            >
+              <button type="submit" class="btn-action cancel">
+                Berhenti Langganan
+              </button>
+            </form>
+
+            <button
+              type="button"
+              class="btn-action renew"
+              id="show-change-payment"
+            >
+              Ganti Metode Pembayaran
+            </button>
+          </div>
+
+          <form
+            action="{{ url_for('update_payment') }}"
+            method="POST"
+            id="change-payment-form"
+            style="display: none; margin-top: 12px"
+          >
+            <label><strong>Pilih Metode Baru:</strong></label>
+            <div class="payment-selection" style="margin-top: 8px">
+              {% for code, label in payment_methods %}
+              <label style="display: block; margin: 6px 0">
+                <input type="radio" name="payment_method" value="{{ code }}" {%
+                if payment_method == code %}checked{% endif %}> {{ label }}
+              </label>
+              {% endfor %}
+            </div>
+            <div style="margin-top: 8px">
+              <button type="submit" class="btn-action big">
+                Simpan Metode
+              </button>
+            </div>
+          </form>
+        </div>
+        {% else %}
+        <div class="subscribe-panel">
+          <p>
+            Untuk menikmati game premium pilih metode pembayaran lalu tekan
+            <strong>Perpanjang / Aktifkan</strong>.
+          </p>
+
+          <form
+            action="{{ url_for('subscribe') }}"
+            method="POST"
+            id="subscribe-form"
+            onsubmit="return confirm('Lanjutkan dan aktifkan langganan selama 30 hari?')"
+          >
+            <div class="payment-selection">
+              {% for code, label in payment_methods %}
+              <label class="payment-card" data-method="{{ code }}">
+                <input type="radio" name="payment_method" value="{{ code }}" />
+                <div class="payment-card-inner">
+                  <div class="pay-logo-wrap">
+                    {% if code == 'dana' %}
+                    <img
+                      src="https://i.pinimg.com/736x/f2/7d/e0/f27de0e4a01ba9dfe8607ac03a4f7aae.jpg"
+                      alt="{{ label }}"
+                      class="pay-logo"
+                    />
+                    {% elif code == 'gopay' %}
+                    <img
+                      src="https://i.pinimg.com/736x/c7/40/65/c74065540ccade0683a869b622cdc4a6.jpg"
+                      alt="{{ label }}"
+                      class="pay-logo"
+                    />
+                    {% elif code == 'qris' %}
+                    <img
+                      src="https://i.pinimg.com/1200x/98/88/27/988827ba70ba45ec5fb9c36423d8d09e.jpg"
+                      alt="{{ label }}"
+                      class="pay-logo"
+                    />
+                    {% else %}
+                    <div class="game-placeholder">{{ label }}</div>
+                    {% endif %}
+                  </div>
+                  <div class="payment-label">{{ label }}</div>
+                </div>
+              </label>
+              {% endfor %}
+            </div>
+
+            <div class="action-buttons">
+              <button type="submit" class="btn-action renew big">
+                Perpanjang / Aktifkan (30 hari)
+              </button>
+              <a href="{{ url_for('games') }}"
+                ><button type="button" class="btn-action secondary">
+                  Kembali ke Game
+                </button></a
+              >
+            </div>
+          </form>
+        </div>
+        {% endif %}
+
+        <hr />
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 PlayStation Member. All rights reserved.</p>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // highlight pilihan kartu
+        const cards = document.querySelectorAll(".payment-card");
+        cards.forEach((card) => {
+          const input = card.querySelector('input[type="radio"]');
+          if (input && input.checked) card.classList.add("selected");
+          if (!input) return;
+          card.addEventListener("click", () => {
+            cards.forEach((c) => c.classList.remove("selected"));
+            card.classList.add("selected");
+            input.checked = true;
+          });
+        });
+
+        // toggle change-payment form
+        document
+          .getElementById("show-change-payment")
+          ?.addEventListener("click", function () {
+            const f = document.getElementById("change-payment-form");
+            if (!f) return;
+            f.style.display = f.style.display === "none" ? "block" : "none";
+            window.scrollTo({ top: f.offsetTop - 80, behavior: "smooth" });
+          });
+      });
+    </script>
+  </body>
+</html>

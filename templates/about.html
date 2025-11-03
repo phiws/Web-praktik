@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tentang Kami - PlaySaton Member</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles_ps.css') }}"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>Tentang PlaySaton Member ⭐</h1>
+      <nav>
+        <a href="{{ url_for('home') }}"><button>Beranda</button></a>
+        {% if session.is_logged_in %}
+        <a href="{{ url_for('games') }}"><button>Daftar Game</button></a>
+        <a href="{{ url_for('logout') }}"><button>Logout</button></a>
+        {% else %}
+        <a href="{{ url_for('login') }}"><button>Login</button></a>
+        <a href="{{ url_for('register') }}"><button>Register</button></a>
+        {% endif %}
+      </nav>
+    </header>
+
+    <main>
+      <div class="about-container">
+        <h2>Visi Kami ✨</h2>
+        <p class="vision">
+          Menjadi platform keanggotaan game konsol terdepan di dunia,
+          menyediakan pengalaman bermain yang paling imersif, inklusif, dan
+          bernilai bagi setiap gamer di seluruh penjuru bumi.
+        </p>
+
+        <hr />
+
+        <h2>Misi Kami 🎯</h2>
+        <ul class="mission-list">
+          <li>
+            Menghadirkan "koleksi game eksklusif" dan berkualitas tinggi yang
+            selalu diperbarui untuk memuaskan semua jenis pemain.
+          </li>
+          <li>
+            Menyediakan "infrastruktur multiplayer" yang stabil dan aman untuk
+            membangun komunitas gamer global yang kuat.
+          </li>
+          <li>
+            Memberikan "nilai keanggotaan terbaik" melalui diskon khusus, akses
+            awal, dan layanan pelanggan premium.
+          </li>
+          <li>
+            Mendorong "inovasi berkelanjutan" dalam teknologi game dan
+            pengalaman pengguna PlaySaton.
+          </li>
+        </ul>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 PlaySaton Member. All rights reserved.</p>
+    </footer>
+  </body>
+</html>
