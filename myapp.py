@@ -19,7 +19,7 @@ mysql = MySQL(app)
 # Metode pembayaran tersedia
 PAYMENT_METHODS = [
     ("gopay", "GoPay"),
-    ("Qris", "QRIS"),
+    ("qris", "QRIS"),
     ("dana", "DANA")
 ]
 
@@ -36,14 +36,14 @@ def about():
     return render_template('about.html')
 
 # ======================
-# REGISTER (Plain Text Password)
+# REGISTER (password plaintext)
 # ======================
 @app.route('/register', methods=['GET', 'POST'])
 def register():
     if request.method == 'POST':
         username = request.form['username'].strip()
         email = request.form['email'].strip().lower()
-        password = request.form['password'] # Password Plain Text
+        password = request.form['password']
 
         if not username or not email or not password:
             flash('Lengkapi semua data.', 'warning')
@@ -58,13 +58,13 @@ def register():
             cur.close()
             return render_template('register.html')
 
-        # Simpan password PLAIN TEXT
         cur.execute(
             "INSERT INTO users (username, email, password, is_subscribed) VALUES (%s, %s, %s, 0)",
             (username, email, password)
         )
         mysql.connection.commit()
         cur.close()
+
         flash('Pendaftaran berhasil! Silakan login.', 'success')
         return redirect(url_for('login'))
 
@@ -72,7 +72,7 @@ def register():
 
 
 # ======================
-# LOGIN 
+# LOGIN
 # ======================
 @app.route('/login', methods=['GET', 'POST'])
 def login():
@@ -81,22 +81,19 @@ def login():
         passwd = request.form['password']
 
         cur = mysql.connection.cursor()
-        # Ambil data: (0:id, 1:username, 2:email, 3:password_plain, 4:is_subscribed)
-        cur.execute("SELECT id, username, email, password, is_subscribed FROM users WHERE email = %s", (email,))
+        cur.execute("SELECT id, username, email, password, is_subscribed FROM users WHERE email=%s", (email,))
         user = cur.fetchone()
         cur.close()
 
         if user:
-            stored_pass = user[3]
-            # Bandingkan password PLAIN TEXT
-            if stored_pass == passwd: 
+            if user[3] == passwd:
                 session.clear()
                 session['is_logged_in'] = True
                 session['username'] = user[1]
                 session['is_subscribed'] = bool(user[4])
                 flash(f'Selamat datang kembali, {user[1]}!', 'success')
                 return redirect(url_for('home'))
-            
+
         flash('Email atau password salah.', 'danger')
 
     return render_template('login.html')
@@ -143,18 +140,19 @@ def games():
 
 
 # ======================
-# KELOLA LANGGANAN (dashboard.html)
+# HALAMAN PEMBAYARAN (GANTI manage_subscription)
 # ======================
-@app.route('/manage-subscription')
-def manage_subscription():
+@app.route('/pembayaran')
+def pembayaran():
     if not session.get('is_logged_in'):
         flash('Silakan login untuk mengelola langganan.', 'warning')
         return redirect(url_for('login'))
 
     cur = mysql.connection.cursor()
-    # Ambil data: (0:is_subscribed, 1:subscription_start, 2:subscription_end, 3:payment_method)
-    cur.execute("SELECT is_subscribed, subscription_start, subscription_end, payment_method FROM users WHERE username = %s",
-                (session['username'],))
+    cur.execute("""
+        SELECT is_subscribed, subscription_start, subscription_end, payment_method
+        FROM users WHERE username = %s
+    """, (session['username'],))
     user = cur.fetchone()
     cur.close()
 
@@ -171,10 +169,7 @@ def manage_subscription():
     def fmt(d):
         if not d:
             return None
-        try:
-            return d.strftime('%Y-%m-%d')
-        except:
-            return str(d)
+        return d.strftime('%Y-%m-%d') if hasattr(d, 'strftime') else str(d)
 
     return render_template('pembayaran.html',
                            username=session.get('username'),
@@ -196,7 +191,7 @@ def subscribe():
     selected_method = request.form.get('payment_method')
     if not selected_method:
         flash('Silakan pilih metode pembayaran terlebih dahulu.', 'warning')
-        return redirect(url_for('manage_subscription'))
+        return redirect(url_for('pembayaran'))
 
     today = date.today()
     next_month = today + timedelta(days=30)
@@ -212,7 +207,7 @@ def subscribe():
 
     session['is_subscribed'] = True
     flash('Langganan Premium aktif selama 30 hari!', 'success')
-    return redirect(url_for('manage_subscription'))
+    return redirect(url_for('pembayaran'))
 
 
 # ======================
@@ -233,8 +228,8 @@ def unsubscribe():
     cur.close()
 
     session['is_subscribed'] = False
-    flash('Langganan dibatalkan.', 'info')
-    return redirect(url_for('manage_subscription'))
+    flash('Langganan berhasil dibatalkan.', 'info')
+    return redirect(url_for('pembayaran'))
 
 
 # ======================
@@ -248,7 +243,7 @@ def update_payment():
     new_method = request.form.get('payment_method')
     if not new_method:
         flash('Pilih metode pembayaran.', 'warning')
-        return redirect(url_for('manage_subscription'))
+        return redirect(url_for('pembayaran'))
 
     cur = mysql.connection.cursor()
     cur.execute("UPDATE users SET payment_method=%s WHERE username=%s", (new_method, session['username']))
@@ -256,8 +251,11 @@ def update_payment():
     cur.close()
 
     flash('Metode pembayaran berhasil diperbarui.', 'success')
-    return redirect(url_for('manage_subscription'))
+    return redirect(url_for('pembayaran'))
 
 
+# ======================
+# START APP
+# ======================
 if __name__ == '__main__':
     app.run(debug=True)

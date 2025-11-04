@@ -1,153 +1,180 @@
 <!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Daftar Game - PlayStation Member</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles_ps.css') }}" />
-  </head>
-  <body>
-    <header>
-      <h1>🎮 Koleksi Game PlayStation</h1>
-      <nav>
-        <a href="{{ url_for('home') }}"><button>Beranda</button></a>
-        <a href="{{ url_for('manage_subscription') }}"><button>Langganan</button></a>
-        <a href="{{ url_for('logout') }}"><button>Logout</button></a>
-      </nav>
-    </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daftar Game - PlayStation Member</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles_ps.css') }}"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>🎮 Koleksi Game PlayStation</h1>
+      <nav>
+        <a href="{{ url_for('home') }}"><button>Beranda</button></a>
+        <a href="{{ url_for('pembayaran') }}"><button>Langganan</button></a>
+        <a href="{{ url_for('logout') }}"><button>Logout</button></a>
+      </nav>
+    </header>
 
-    <main>
-      {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-          <div class="flash-messages">
-            {% for category, message in messages %}
-              <p class="{{ category }}">{{ message }}</p>
-            {% endfor %}
-          </div>
-        {% endif %}
-      {% endwith %}
+    <main>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+       {% if messages %}
+      <div class="flash-messages">
+                    {% for category, message in messages %}
+        <p class="{{ category }}">{{ message }}</p>
+                    {% endfor %}
+      </div>
+              {% endif %}       {% endwith %}
+      <h2>Halo, {{ username }} 👋</h2>
 
-      <h2>Halo, {{ username }} 👋</h2>
+            {% if is_premium %}        
+      <p class="status-premium">
+        💎 Status: <strong>Premium Member</strong> — Nikmati semua game!
+      </p>
 
-      {% if is_premium %}
-        <p class="status-premium">💎 Status: <strong>Premium Member</strong> — Nikmati semua game!</p>
-        
-        <hr/>
-        
-        <section class="premium-interactive-games">
-            <h3>Kategori Game Eksklusif ✨</h3>
-            <p>Jelajahi kategori game tambahan yang hanya tersedia untuk anggota Premium:</p>
-            <div class="game-categories">
-                <button onclick="showGames('ps5', this)">PS5 Hits</button>
-                <button onclick="showGames('free', this)">Game Gratis Bulan Ini</button>
-                <button onclick="showGames('rpg', this)">RPG Klasik</button>
-            </div>
+      <hr />
 
-            <div id="gameDisplay" class="game-list-container" style="display:none;">
-                <h4 id="categoryName" style="margin-top: 15px;">Pilih Kategori di Atas</h4>
-                <ul id="gameList">
-                    </ul>
-            </div>
-        </section>
+      <section class="premium-interactive-games">
+        <h3>Kategori Game Eksklusif ✨</h3>
+        <p>
+          Jelajahi kategori game tambahan yang hanya tersedia untuk anggota
+          Premium:
+        </p>
+        <div class="game-categories">
+          <button onclick="showGames('ps5', this)">PS5 Hits</button>
+          <button onclick="showGames('free', this)">
+            Game Gratis Bulan Ini
+          </button>
+          <button onclick="showGames('rpg', this)">RPG Klasik</button>
+        </div>
 
-        <hr/>
+        <div id="gameDisplay" class="game-list-container" style="display: none">
+          <h4 id="categoryName" style="margin-top: 15px">
+            Pilih Kategori di Atas
+          </h4>
+          <ul id="gameList"></ul>
+        </div>
+      </section>
 
-      {% else %}
-        <p class="status-free">⚙️ Status: <strong>Belum Premium</strong> — Hanya game gratis tersedia.</p>
-        <p>Ingin main game premium? <a href="{{ url_for('manage_subscription') }}" class="upgrade-link">Upgrade Sekarang 💳</a></p>
-      {% endif %}
+      <hr />
 
-      <section class="game-list">
-        <h3>🎮 Game Gratis (Selalu Tersedia)</h3>
-        <ul>
-          {% for game in free_games %}
-            <li>
-              <div class="game-placeholder {{ game.slug }}">{{ game.title }}</div>
-              <span class="badge free">Gratis</span>
-            </li>
-          {% endfor %}
-        </ul>
-      </section>
+            {% else %}        
+      <p class="status-free">
+        ⚙️ Status: <strong>Belum Premium</strong> — Hanya game gratis tersedia.
+      </p>
+             
+      <p>
+        Ingin main game premium?
+        <a href="{{ url_for('pembayaran') }}" class="upgrade-link"
+          >Upgrade Sekarang 💳</a
+        >
+      </p>
+            {% endif %}      
+      <section class="game-list">
+               
+        <h3>🎮 Game Gratis (Selalu Tersedia)</h3>
+               
+        <ul>
+                    {% for game in free_games %}            
+          <li>
+                         
+            <div class="game-placeholder {{ game.slug }}">{{ game.title }}</div>
+                          <span class="badge free">Gratis</span>            
+          </li>
+                    {% endfor %}        
+        </ul>
+             
+      </section>
 
-      {% if is_premium %}
-        <section class="game-list">
-          <h3>💎 Game Premium (Contoh)</h3>
-          <ul>
-            {% for game in premium_games %}
-              <li>
-                <div class="game-placeholder {{ game.slug }}">{{ game.title }}</div>
-                <span class="badge premium">Premium</span>
-              </li>
-            {% endfor %}
-          </ul>
-        </section>
-      {% endif %}
-    </main>
+            {% if is_premium %}        
+      <section class="game-list">
+                 
+        <h3>💎 Game Premium (Contoh)</h3>
+                 
+        <ul>
+                      {% for game in premium_games %}              
+          <li>
+                           
+            <div class="game-placeholder {{ game.slug }}">{{ game.title }}</div>
+                            <span class="badge premium">Premium</span>          
+               
+          </li>
+                      {% endfor %}          
+        </ul>
+               
+      </section>
+            {% endif %}    
+    </main>
 
-    <footer>
-      <p>&copy; 2025 PlayStation Member. All rights reserved.</p>
-    </footer>
-    
+       
+    <footer>
+           
+      <p>&copy; 2025 PlayStation Member. All rights reserved.</p>
+         
+    </footer>
+
     <script>
-        const gameData = {
-            ps5: {
-                name: "PS5 Hits (Wajib Coba!)",
-                list: [
-                    "Elden Ring (Soulslike)",
-                    "Spider-Man 2 (Eksklusif)",
-                    "God of War Ragnarök (Eksklusif)",
-                    "Demon's Souls Remake",
-                    "Horizon Forbidden West",
-                ],
-            },
-            free: {
-                name: "Game Gratis Tambahan Bulan Ini",
-                list: [
-                    "EA Sports FC 24",
-                    "Tunic (Indie Gem)",
-                    "Destiny 2: Lightfall",
-                    "Need for Speed Unbound",
-                    "The Crew 2",
-                ],
-            },
-            rpg: {
-                name: "RPG Klasik Terbaik",
-                list: [
-                    "Final Fantasy VII Remake",
-                    "Persona 5 Royal",
-                    "The Witcher 3: Wild Hunt",
-                    "NieR: Automata",
-                    "Dragon Quest XI S",
-                ],
-            },
-        };
+      const gameData = {
+        ps5: {
+          name: "PS5 Hits (Wajib Coba!)",
+          list: [
+            "Elden Ring (Soulslike)",
+            "Spider-Man 2 (Eksklusif)",
+            "God of War Ragnarök (Eksklusif)",
+            "Demon's Souls Remake",
+            "Horizon Forbidden West",
+          ],
+        },
+        free: {
+          name: "Game Gratis Tambahan Bulan Ini",
+          list: [
+            "EA Sports FC 24",
+            "Tunic (Indie Gem)",
+            "Destiny 2: Lightfall",
+            "Need for Speed Unbound",
+            "The Crew 2",
+          ],
+        },
+        rpg: {
+          name: "RPG Klasik Terbaik",
+          list: [
+            "Final Fantasy VII Remake",
+            "Persona 5 Royal",
+            "The Witcher 3: Wild Hunt",
+            "NieR: Automata",
+            "Dragon Quest XI S",
+          ],
+        },
+      };
 
-        function showGames(categoryKey, clickedButton) {
-            const category = gameData[categoryKey];
-            const gameList = document.getElementById("gameList");
-            const categoryName = document.getElementById("categoryName");
-            const display = document.getElementById("gameDisplay");
-            const buttons = document.querySelectorAll('.game-categories button');
+      function showGames(categoryKey, clickedButton) {
+        const category = gameData[categoryKey];
+        const gameList = document.getElementById("gameList");
+        const categoryName = document.getElementById("categoryName");
+        const display = document.getElementById("gameDisplay");
+        const buttons = document.querySelectorAll(".game-categories button");
 
-            // Hapus kelas 'active' dari semua tombol dan tambahkan ke tombol yang diklik
-            buttons.forEach(btn => btn.classList.remove('active'));
-            clickedButton.classList.add('active');
+        // Hapus kelas 'active' dari semua tombol dan tambahkan ke tombol yang diklik
+        buttons.forEach((btn) => btn.classList.remove("active"));
+        clickedButton.classList.add("active");
 
-            // Bersihkan isi sebelumnya
-            gameList.innerHTML = "";
-            categoryName.textContent = category.name;
+        // Bersihkan isi sebelumnya
+        gameList.innerHTML = "";
+        categoryName.textContent = category.name;
 
-            // Tampilkan game-game
-            category.list.forEach((game) => {
-                const li = document.createElement("li");
-                li.textContent = game;
-                gameList.appendChild(li);
-            });
+        // Tampilkan game-game
+        category.list.forEach((game) => {
+          const li = document.createElement("li");
+          li.textContent = game;
+          gameList.appendChild(li);
+        });
 
-            // Tampilkan area daftar game
-            display.style.display = "block";
-        }
+        // Tampilkan area daftar game
+        display.style.display = "block";
+      }
     </script>
-    
- </body>
+  </body>
 </html>
