@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Register</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+
+  <!-- pakai auth-body supaya background & posisi center aktif -->
+  <body class="auth-body">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h2>Register</h2>
+          <p>Buat akun baru</p>
+        </div>
+
+        <form method="POST" action="/register">
+          <div class="form-group">
+            <input
+              type="text"
+              name="username"
+              placeholder="Username"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <input type="email" name="email" placeholder="Email" required />
+          </div>
+
+          <div class="form-group">
+            <input
+              type="password"
+              name="password"
+              placeholder="Password"
+              required
+            />
+          </div>
+
+          <!-- pakai style tombol utama -->
+          <button type="submit" class="btn-primary full">Daftar</button>
+        </form>
+
+        <div class="auth-footer">
+          Sudah punya akun?
+          <a href="/login">Login disini</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

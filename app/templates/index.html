@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fintinitas</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="container nav-container">
+        <h1 class="logo">Fintinitas Shop</h1>
+
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#produk">Produk</a></li>
+          <li><a href="#promo">Promo</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+
+          {% if session.get("role") == "admin" %}
+          <li>
+            <a
+              href="{{ url_for('admin.products') }}"
+              style="
+                background: #111;
+                color: white;
+                padding: 8px 14px;
+                border-radius: 6px;
+                font-weight: bold;
+              "
+            >
+              🔧 Admin
+            </a>
+          </li>
+          {% endif %} {% if 'user_id' in session %}
+          <li>
+            <a href="{{ url_for('auth.logout') }}" class="btn-logout">Logout</a>
+          </li>
+          {% else %}
+          <li>
+            <a href="{{ url_for('auth.login') }}" class="btn-login">Login</a>
+          </li>
+
+          <li>
+            <a href="{{ url_for('auth.register') }}" class="btn-register"
+              >Register</a
+            >
+          </li>
+          {% endif %}
+        </ul>
+
+        <div class="nav-actions">
+          <input
+            id="searchBox"
+            type="text"
+            placeholder="Cari produk..."
+            class="search-input"
+            onkeyup="searchProduct()"
+          />
+          <a href="/cart" class="cart-btn">
+            🛒 <span id="cartCount">{{ session.get('cart_total', 0) }}</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 🔔 NOTIFIKASI PEMBAYARAN -->
+    <div class="container">
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %} {% for category, message in messages %}
+      <div class="alert {{ category }}">{{ message }}</div>
+      {% endfor %} {% endif %} {% endwith %}
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <h2>Belanja Mudah, Cepat, dan Terpercaya</h2>
+      <p>Temukan berbagai produk terbaik dengan harga spesial.</p>
+      <a href="#produk" class="btn-primary">Belanja Sekarang</a>
+    </section>
+
+    <!-- Produk Section -->
+    <section id="produk" class="section container">
+      <h2 class="section-title">Peak Produk</h2>
+
+      <div class="product-grid">
+        <div class="product-card">
+          <img
+            src="https://i.pinimg.com/736x/6f/e2/0d/6fe20d07382006f071d0fe6572d701b2.jpg"
+            alt="Scyrox v8 Gaming Mouse"
+          />
+          <h3>Scyrox V8</h3>
+          <p class="price">PAW 3950, 8K Hz Polling Rate</p>
+          <button class="btn-primary full" onclick="openBuyOptions(1)">
+            Beli
+          </button>
+
+          <button class="btn-secondary full" onclick="openProductDetail(1)">
+            Lihat Produk
+          </button>
+        </div>
+
+        <div class="product-card">
+          <img
+            src="https://pbs.twimg.com/media/G1SlY-SXcAIw2wK?format=jpg&name=large"
+            alt="Glasswork Zane Mousepad"
+          />
+          <h3>Glasswork Zane</h3>
+          <p class="price">High-end Glasspad</p>
+          <button class="btn-primary full" onclick="openBuyOptions(2)">
+            Beli
+          </button>
+
+          <button class="btn-secondary full" onclick="openProductDetail(2)">
+            Lihat Produk
+          </button>
+        </div>
+
+        <div class="product-card">
+          <img
+            src="https://iqunix.com/cdn/shop/files/20250509-161244.jpg?v=1747022362&width=990"
+            alt="Iqunix EZ80 HE Keyboard"
+          />
+          <h3>IQUNIX EZ80 HE</h3>
+          <p class="price">Peak Gaming RT Keyboard</p>
+          <button class="btn-primary full" onclick="openBuyOptions(3)">
+            Beli
+          </button>
+
+          <button class="btn-secondary full" onclick="openProductDetail(3)">
+            Lihat Produk
+          </button>
+        </div>
+
+        <div class="product-card">
+          <img
+            src="https://i.pinimg.com/1200x/df/ff/19/dfff194b924d1a3d945f4780046f6a8d.jpg"
+            alt="Simgot EA500LM IEM"
+          />
+          <h3>Simgot EA500 LM</h3>
+          <p class="price">High technical performance, flexible tuning</p>
+          <button class="btn-primary full" onclick="openBuyOptions(4)">
+            Beli
+          </button>
+
+          <button class="btn-secondary full" onclick="openProductDetail(4)">
+            Lihat Produk
+          </button>
+        </div>
+      </div>
+
+      <div class="btn-center">
+        <a href="{{ url_for('shop.produk_lainnya') }}" class="btn-primary">
+          Lihat Produk Lainnya
+        </a>
+      </div>
+    </section>
+
+    <!-- Promo Title Section -->
+    <section id="promo" class="promo-section">
+      <h2>Promo Spesial Hari Ini</h2>
+      <p>Spesial diskon produk berikut :</p>
+    </section>
+
+    <!-- Produk Promo Section -->
+    <section id="produk-promo" class="section container">
+      <h2 class="section-title">Produk Promo</h2>
+
+      <div class="product-grid">
+        <div class="product-card">
+          <img
+            src="https://semangat.doran.id/uploads/public/jete/GS1/GS1%2013.jpg"
+            alt="JETE GS1 Headset Gaming"
+          />
+          <h3>JETE GS1 Headset Gaming</h3>
+          <p class="price">Rp 91.218 <del class="del-price">Rp 599.900</del></p>
+          <button class="btn-primary full" onclick="openBuyOptions(5)">
+            Beli
+          </button>
+        </div>
+
+        <div class="product-card">
+          <img
+            src="https://komedia.id/wp-content/uploads/2024/07/cvr-6.jpg"
+            alt="Fantech ATOM PRO63 MK912"
+          />
+          <h3>Fantech ATOM PRO63 MK912</h3>
+          <p class="price">
+            Rp 380.000 <del class="del-price">Rp 499.000</del>
+          </p>
+          <button class="btn-primary full" onclick="openBuyOptions(6)">
+            Beli
+          </button>
+        </div>
+
+        <div class="product-card">
+          <img
+            src="https://images.tokopedia.net/img/cache/700/aphluv/1997/1/1/5e7238a32f4c4b1498ec0f6774e7c805~.jpeg"
+            alt="Mouse Wireless"
+          />
+          <h3>FURYUBE G11 Skeleton Wireless</h3>
+          <p class="price">
+            Rp 289.000 <del class="del-price">Rp 418.841</del>
+          </p>
+          <button class="btn-primary full" onclick="openBuyOptions(7)">
+            Beli
+          </button>
+        </div>
+
+        <div class="product-card">
+          <img
+            src="https://upload.jaknot.com/2024/06/images/products/6fad6b/original/mairuige-mouse-pad-xl-anti-slip-felt-desk-mat-ez142.png"
+            alt="Mairuige Mouse Pad XL"
+          />
+          <h3>Mairuige Mouse Pad XL</h3>
+          <p class="price">Rp 23.600 <del class="del-price">Rp 85.000</del></p>
+          <button class="btn-primary full" onclick="openBuyOptions(7)">
+            Beli
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popup Buy Options -->
+    <div id="buyOptions" class="buy-popup">
+      <div class="popup-card">
+        <h3>Pilih Metode Pembayaran</h3>
+
+        <button id="btnAdd" class="btn-primary full">
+          Tambah ke Keranjang
+        </button>
+        <button id="btnBuy" class="btn-primary full">Beli Langsung</button>
+
+        <button onclick="closeBuyOptions()" class="btn-secondary full">
+          Batal
+        </button>
+      </div>
+    </div>
+
+    <!-- PRODUCT DETAIL MODAL -->
+    <div id="productDetail" class="product-modal">
+      <div class="product-modal-card">
+        <span class="close-btn" onclick="closeProductDetail()">×</span>
+
+        <img id="detailImage" />
+        <h2 id="detailName"></h2>
+        <p id="detailPrice" class="price"></p>
+        <p id="detailDesc"></p>
+
+        <button id="detailBuyBtn" class="btn-primary full">
+          Beli Sekarang
+        </button>
+      </div>
+    </div>
+
+    <!-- PRODUCT DETAIL MODAL -->
+    <div id="productModal" class="product-modal">
+      <div class="product-modal-card">
+        <span class="close-btn" onclick="closeProductDetail()">&times;</span>
+
+        <!-- IMAGE GALLERY -->
+        <div class="product-gallery">
+          <img id="mainImage" src="" class="main-image" />
+
+          <div id="thumbnailContainer" class="thumbnail-list"></div>
+        </div>
+
+        <!-- INFO -->
+        <h3 id="detailName"></h3>
+        <p class="price" id="detailPrice"></p>
+        <p id="detailDesc"></p>
+
+        <button class="btn-secondary full" onclick="closeProductDetail()">
+          Kembali
+        </button>
+      </div>
+    </div>
+
+    <!-- Kontak Section -->
+    <section id="kontak" class="section container">
+      <h2 class="section-title">Kontak Kami</h2>
+      <p class="center">Butuh bantuan? Kami siap membantu Anda.</p>
+
+      <div class="center">
+        <p>Email: loogistikdd@gmail.com</p>
+        <p>Telepon: +62 896-4859-7249</p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">© 2025 Fintinitas. Semua Hak Dilindungi.</footer>
+
+    <!-- Javascript -->
+    <script src="static/script.js"></script>
+  </body>
+</html>

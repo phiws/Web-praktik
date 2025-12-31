@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Admin - Produk</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        padding: 30px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+      }
+      th,
+      td {
+        padding: 12px;
+        border-bottom: 1px solid #ddd;
+        text-align: center;
+      }
+      th {
+        background: #111;
+        color: white;
+      }
+      img {
+        width: 80px;
+        border-radius: 8px;
+      }
+      .btn {
+        padding: 6px 12px;
+        border-radius: 5px;
+        color: white;
+        text-decoration: none;
+      }
+      .btn-add {
+        background: #28a745;
+      }
+      .btn-delete {
+        background: #dc3545;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Daftar Produk</h2>
+
+    <a href="/admin/products/add" class="btn btn-add">+ Tambah Produk</a>
+
+    <br /><br />
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Gambar</th>
+          <th>Nama</th>
+          <th>Harga</th>
+          <th>Stok</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if products %} {% for p in products %}
+        <tr>
+          <td>{{ p[0] }}</td>
+          <td><img src="{{ p[4] }}" alt="" /></td>
+          <td>{{ p[1] }}</td>
+          <td>Rp {{ "{:,}".format(p[2]) }}</td>
+          <td>{{ p[3] }}</td>
+          <td>
+            <a
+              href="/admin/products/delete/{{ p[0] }}"
+              class="btn btn-delete"
+              onclick="return confirm('Hapus produk ini?')"
+            >
+              Hapus
+            </a>
+          </td>
+        </tr>
+        {% endfor %} {% else %}
+        <tr>
+          <td colspan="6">Tidak ada produk</td>
+        </tr>
+        {% endif %}
+      </tbody>
+    </table>
+
+    <a href="{{ url_for('shop.index') }}" class="btn-back">
+      ⬅ Kembali ke Beranda
+    </a>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Checkout</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+
+  <body class="auth-body">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h2>Checkout</h2>
+          <p>Periksa pesanan dan lakukan pembayaran</p>
+        </div>
+
+        {% if buy_now %}
+        <div class="checkout-item">
+          <h3>{{ product.name }}</h3>
+          <p class="price">Rp {{ "{:,}".format(product.price) }}</p>
+        </div>
+        {% else %}
+        <div class="checkout-items">
+          {% for item in items %}
+          <div class="checkout-item">
+            <h4>{{ item.name }}</h4>
+            <p>Qty: {{ item.qty }}</p>
+            <p>Subtotal: Rp {{ "{:,}".format(item.subtotal) }}</p>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="checkout-total">
+          <h3>Total Pembayaran</h3>
+          <p class="price">Rp {{ "{:,}".format(total) }}</p>
+        </div>
+
+        <!-- FORM PEMBAYARAN -->
+        <form action="/process_order" method="POST">
+          {% if buy_now %}
+          <input
+            type="hidden"
+            name="product_id"
+            value="{{ product.product_id }}"
+          />
+          <input type="hidden" name="buy_now" value="true" />
+          {% else %}
+          <input type="hidden" name="buy_now" value="false" />
+          {% endif %}
+
+          <div class="form-group">
+            <label>Pilih Metode Pembayaran</label>
+            <select name="payment_method" required>
+              {% for code, name in PAYMENT_METHODS %}
+              <option value="{{ code }}">{{ name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <button type="submit" class="btn-primary full">Bayar Sekarang</button>
+        </form>
+
+        <div class="auth-footer">
+          <a href="/">← Kembali ke Beranda</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

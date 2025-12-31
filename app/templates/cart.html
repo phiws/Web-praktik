@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Keranjang</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+
+  <!-- pakai auth-body supaya center & background konsisten -->
+  <body class="auth-body">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h2>Keranjang Belanja</h2>
+          <p>Periksa produk sebelum checkout</p>
+        </div>
+
+        {% if not items %}
+        <p class="empty" style="text-align: center; margin: 30px 0">
+          Keranjang masih kosong.
+        </p>
+
+        <a href="/" class="btn-primary full"> Kembali Belanja </a>
+
+        {% else %}
+
+        <div class="cart-list">
+          {% for item in items %}
+          <div
+            class="cart-item"
+            style="display: flex; gap: 16px; margin-bottom: 20px"
+          >
+            <img
+              src="{{ item.image }}"
+              alt="{{ item.name }}"
+              style="
+                width: 80px;
+                height: 80px;
+                object-fit: cover;
+                border-radius: 10px;
+              "
+            />
+
+            <div class="cart-info" style="flex: 1">
+              <h3 style="margin: 0 0 6px 0">{{ item.name }}</h3>
+              <p style="margin: 0; font-size: 14px">Qty: {{ item.qty }}</p>
+              <p style="margin: 6px 0 10px 0">
+                Harga:
+                <strong> Rp {{ "{:,}".format(item.price * item.qty) }} </strong>
+              </p>
+
+              <button
+                class="btn-secondary"
+                data-product-id="{{ item.product_id }}"
+                onclick="removeFromCart(this)"
+              >
+                Hapus
+              </button>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="cart-summary" style="margin-top: 30px; text-align: center">
+          <h3>Total Pembayaran</h3>
+          <p class="price">Rp {{ "{:,}".format(total) }}</p>
+
+          <a
+            href="{{ url_for('main.checkout_cart') }}"
+            class="btn-primary full"
+            style="margin-bottom: 12px"
+          >
+            🛍️ Checkout
+          </a>
+
+          <a href="/" class="btn-secondary full"> ← Lanjut Belanja </a>
+        </div>
+
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script src="/static/script.js"></script>
+  </body>
+</html>

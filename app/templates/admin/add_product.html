@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Tambah Produk</title>
+  </head>
+  <body>
+    <h1>Tambah Produk</h1>
+
+    <form method="POST">
+      <input
+        type="text"
+        name="name"
+        placeholder="Nama Produk"
+        required
+      /><br /><br />
+      <input
+        type="number"
+        name="price"
+        placeholder="Harga"
+        required
+      /><br /><br />
+      <input
+        type="number"
+        name="stock"
+        placeholder="Stok"
+        required
+      /><br /><br />
+      <input
+        type="text"
+        name="image"
+        placeholder="URL Gambar"
+        required
+      /><br /><br />
+      <textarea name="description" placeholder="Deskripsi Produk"></textarea
+      ><br /><br />
+      <button type="submit">Simpan</button>
+    </form>
+
+    <h2>Daftar Produk</h2>
+    <a href="{{ url_for('admin.add_product') }}">Tambah Produk</a>
+
+    <table border="1" cellpadding="8">
+      <tr>
+        <th>ID</th>
+        <th>Nama</th>
+        <th>Harga</th>
+        <th>Stok</th>
+        <th>Aksi</th>
+      </tr>
+      {% for p in products %}
+      <tr>
+        <td>{{ p[0] }}</td>
+        <td>{{ p[1] }}</td>
+        <td>Rp {{ "{:,}".format(p[2]) }}</td>
+        <td>{{ p[3] }}</td>
+        <td>
+          <a
+            href="{{ url_for('admin.delete_product', product_id=p[0]) }}"
+            onclick="return confirm('Hapus produk?')"
+            >Hapus</a
+          >
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <a href="{{ url_for('admin.products') }}">Kembali</a>
+  </body>
+</html>

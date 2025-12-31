@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finititas Shop</title>
+
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="container nav-container">
+        <h1 class="logo">Finititas Shop</h1>
+        <ul class="nav-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/#produk">Peak Produk</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <h2>Another best product</h2>
+      <p>Recom bats</p>
+    </section>
+
+    <!-- PRODUK -->
+    <section class="section container produk-lainnya">
+      <!-- FILTER KATEGORI -->
+      <div class="category-filter">
+        <button
+          class="btn-secondary active"
+          onclick="filterCategory('all', this)"
+        >
+          Semua
+        </button>
+        <button class="btn-secondary" onclick="filterCategory('mouse', this)">
+          Mouse
+        </button>
+        <button
+          class="btn-secondary"
+          onclick="filterCategory('keyboard', this)"
+        >
+          Keyboard
+        </button>
+        <button class="btn-secondary" onclick="filterCategory('headset', this)">
+          Headset
+        </button>
+        <button class="btn-secondary" onclick="filterCategory('lainnya', this)">
+          Lainnya
+        </button>
+      </div>
+
+      <div class="product-grid">
+        <!-- MOUSE -->
+        <div class="product-card" data-category="mouse">
+          <img
+            src="https://i.pinimg.com/736x/1f/69/2c/1f692c47507c69ad94d392503ebbd306.jpg"
+          />
+          <h3>EWEADN S9 Gaming Mouse</h3>
+          <p class="price">Rp 850.000</p>
+          <button class="btn-primary full" onclick="openBuyOptions(12)">
+            Beli
+          </button>
+          <button class="btn-secondary full" onclick="openProductDetail(12)">
+            Lihat Produk
+          </button>
+        </div>
+
+        <div class="product-card" data-category="mouse">
+          <img
+            src="https://pressplayid.com/cdn/shop/files/Slide_1_95250d14-9cf0-45c4-806e-14a6f0467c29.jpg"
+          />
+          <h3>SPIRIT Pro</h3>
+          <p class="price">Rp 869.000</p>
+          <button class="btn-primary full" onclick="openBuyOptions(20)">
+            Beli
+          </button>
+          <button class="btn-secondary full" onclick="openProductDetail(20)">
+            Lihat Produk
+          </button>
+        </div>
+
+        <!-- KEYBOARD -->
+        <div class="product-card" data-category="keyboard">
+          <img
+            src="https://images.tokopedia.net/img/cache/700/aphluv/1997/1/1/2912c0f712804c01a8611055474d29cb~.jpeg"
+          />
+          <h3>WIN 68HE Keyboard</h3>
+          <p class="price">Rp 619.000</p>
+          <button class="btn-primary full" onclick="openBuyOptions(13)">
+            Beli
+          </button>
+          <button class="btn-secondary full" onclick="openProductDetail(13)">
+            Lihat Produk
+          </button>
+        </div>
+
+        <div class="product-card" data-category="keyboard">
+          <img
+            src="https://madlionskeyboard.com/wp-content/uploads/2024/11/MAD60-HE-PRO.jpg"
+          />
+          <h3>MAD60HE</h3>
+          <p class="price">Rp 1.010.00</p>
+          <button class="btn-primary full" onclick="openBuyOptions(18)">
+            Beli
+          </button>
+          <button class="btn-secondary full" onclick="openProductDetail(18)">
+            Lihat Produk
+          </button>
+        </div>
+
+        <!-- MOUSE PAD -->
+        <div class="product-card" data-category="lainnya">
+          <img
+            src="https://11908051.s21i.faiusr.com/2/3/ABUIABACGAAgjoXrtgYo2OS0xAYw3As43As.jpg"
+          />
+          <h3>TALONGAMES Mouse Pad</h3>
+          <p class="price">Rp 180.000</p>
+          <button class="btn-primary full" onclick="openBuyOptions(14)">
+            Beli
+          </button>
+          <button class="btn-secondary full" onclick="openProductDetail(14)">
+            Lihat Produk
+          </button>
+        </div>
+
+        <!-- MICROPHONE -->
+        <div class="product-card" data-category="lainnya">
+          <img
+            src="https://down-id.img.susercontent.com/file/id-11134207-7rbk9-m8yhcsq8sxgef2.webp"
+          />
+          <h3>PODIUM C Microphone</h3>
+          <p class="price">Rp 498.000</p>
+          <button class="btn-primary full" onclick="openBuyOptions(15)">
+            Beli
+          </button>
+          <button class="btn-secondary full" onclick="openProductDetail(15)">
+            Lihat Produk
+          </button>
+        </div>
+
+        <!-- HEADSET -->
+        <div class="product-card" data-category="headset">
+          <img
+            src="https://csi-zone.id/cdn/shop/files/3_0d97f29a-3868-4a88-abc4-93686bb9d7ff.png"
+          />
+          <h3>Kinera Celest Wyvern</h3>
+          <p class="price">Rp 329.000</p>
+          <button class="btn-primary full" onclick="openBuyOptions(16)">
+            Beli
+          </button>
+          <button class="btn-secondary full" onclick="openProductDetail(16)">
+            Lihat Produk
+          </button>
+        </div>
+
+        <div class="product-card" data-category="headset">
+          <img
+            src="https://csi-zone.id/cdn/shop/files/066ef4c1-87b7-43e1-b90a-fa0f80b6807f.jpg"
+          />
+          <h3>Moondrop CHU 2</h3>
+          <p class="price">Rp 286.000</p>
+          <button class="btn-primary full" onclick="openBuyOptions(19)">
+            Beli
+          </button>
+          <button class="btn-secondary full" onclick="openProductDetail(19)">
+            Lihat Produk
+          </button>
+        </div>
+
+        <!-- CABLE -->
+        <div class="product-card" data-category="lainnya">
+          <img
+            src="https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//catalog-image/92/MTA-116342516/no_brand_xinhs_rainbow_blue_spc_2pin-mmcx_3-5mm-2-5mm-4-4mm_earphone_cable_full01_7d803e48.jpg"
+          />
+          <h3>XINHS Rainbow Blue</h3>
+          <p class="price">Rp 199.000</p>
+          <button class="btn-primary full" onclick="openBuyOptions(17)">
+            Beli
+          </button>
+          <button class="btn-secondary full" onclick="openProductDetail(17)">
+            Lihat Produk
+          </button>
+        </div>
+      </div>
+
+      <!-- BUY POPUP -->
+      <div id="buyOptions" class="buy-popup">
+        <div class="popup-card">
+          <h3>Pilih Metode Pembayaran</h3>
+          <button id="btnAdd" class="btn-primary full">
+            Tambah ke Keranjang
+          </button>
+          <button id="btnBuy" class="btn-primary full">Beli Langsung</button>
+          <button onclick="closeBuyOptions()" class="btn-secondary full">
+            Batal
+          </button>
+        </div>
+      </div>
+
+      <!-- DETAIL MODAL -->
+      <div id="productModal" class="product-modal">
+        <div class="product-modal-card">
+          <span class="close-btn" onclick="closeProductDetail()">&times;</span>
+          <div class="product-gallery">
+            <img id="mainImage" class="main-image" />
+            <div id="thumbnailContainer" class="thumbnail-list"></div>
+          </div>
+          <h3 id="detailName"></h3>
+          <p id="detailPrice" class="price"></p>
+          <p id="detailDesc"></p>
+          <button class="btn-secondary full" onclick="closeProductDetail()">
+            Kembali
+          </button>
+        </div>
+      </div>
+
+      <div class="center">
+        <a href="/" class="btn-secondary">← Kembali ke Home</a>
+      </div>
+    </section>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>
