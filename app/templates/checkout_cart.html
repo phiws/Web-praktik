@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Checkout Keranjang</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body class="auth-body">
+    <div class="auth-container">
+      <div class="auth-card">
+        <h2>Checkout Keranjang</h2>
+
+        <ul>
+          {% for item in items %}
+          <li>
+            {{ item[1] }} x {{ item[3] }} — Rp {{ "{:,}".format(item[3] *
+            item[4]) }}
+          </li>
+          {% endfor %}
+        </ul>
+
+        <h3>Total: Rp {{ "{:,}".format(total) }}</h3>
+
+        <form method="POST" action="{{ url_for('shop.process_checkout') }}">
+          {% for key, label in PAYMENT_METHODS %}
+          <label>
+            <input type="radio" name="payment_method" value="{{ key }}" />
+            {{ label }} </label
+          ><br />
+          {% endfor %}
+
+          <button type="submit" class="btn-primary full">Bayar Sekarang</button>
+        </form>
+
+        <a href="{{ url_for('shop.cart') }}" class="btn-secondary full">
+          ← Kembali ke Keranjang
+        </a>
+      </div>
+    </div>
+  </body>
+</html>

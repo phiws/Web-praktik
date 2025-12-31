@@ -31,6 +31,12 @@
         placeholder="URL Gambar"
         required
       /><br /><br />
+      <input
+        type="text"
+        name="category"
+        placeholder="Kategori"
+        required
+      /><br /><br />
       <textarea name="description" placeholder="Deskripsi Produk"></textarea
       ><br /><br />
       <button type="submit">Simpan</button>
@@ -45,6 +51,7 @@
         <th>Nama</th>
         <th>Harga</th>
         <th>Stok</th>
+        <th>Category</th>
         <th>Aksi</th>
       </tr>
       {% for p in products %}
@@ -53,6 +60,7 @@
         <td>{{ p[1] }}</td>
         <td>Rp {{ "{:,}".format(p[2]) }}</td>
         <td>{{ p[3] }}</td>
+        <td>{{ p[4] }}</td>
         <td>
           <a
             href="{{ url_for('admin.delete_product', product_id=p[0]) }}"

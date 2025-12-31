@@ -29,7 +29,10 @@ function openBuyOptions(productId) {
     const data = await res.json();
 
     if (data.success) {
-      document.getElementById("cartCount").innerText = data.cartCount;
+      const cartCountEl = document.getElementById("cartCount");
+      if (cartCountEl) {
+        cartCountEl.innerText = data.cartCount;
+      }
       alert("Produk ditambahkan ke keranjang");
       closeBuyOptions();
     } else {
@@ -90,8 +93,8 @@ const productImages = {
     "https://csi-zone.id/cdn/shop/files/2_105a8799-d048-48d9-ae9c-e15ec4987ac0.png",
   ],
   17: [
-    "https://p16-images-sign-sg.tokopedia-static.net/tos-alisg-i-aphluv4xwc-sg/img/VqbcmM/2025/5/11/fb035bd5-a246-474f-bd4e-2037d148d85a.jpg~tplv-aphluv4xwc-resize-jpeg:700:0.jpeg?lk3s=0ccea506&x-expires=1766417483&x-signature=%2Bl3wG6nMtUCvr%2FpepY0DELcuzgY%3D&x-signature-webp=KbAhzgPoc0XlIM1cpBMkG8oD4Yc%3D",
-    "https://p19-images-sign-sg.tokopedia-static.net/tos-alisg-i-aphluv4xwc-sg/img/VqbcmM/2025/5/11/2f8a8760-5d19-4c71-871d-e6ec38c59710.jpg~tplv-aphluv4xwc-resize-jpeg:700:0.jpeg?lk3s=0ccea506&x-expires=1766417483&x-signature=azm4yQYeVBaMTWVkHhWn76%2FZyoA%3D&x-signature-webp=Iy1W%2Bxj4qECRuDj3kJrsXwuT0Vg%3D",
+    "https://i.pinimg.com/736x/b6/f3/1d/b6f31da54967786e824e5956e2002d71.jpg",
+    "https://i.pinimg.com/736x/39/7e/bd/397ebd1a83a12597f027ee53b140c107.jpg",
   ],
   18: [
     "https://madlionskeyboard.com/wp-content/uploads/2024/11/07-2.jpg",
@@ -173,25 +176,6 @@ function removeFromCart(button) {
 }
 
 // ===============================
-// FILTER KATEGORI PRODUK
-// ===============================
-function filterCategory(category, btn) {
-  const cards = document.querySelectorAll(".product-card");
-  const buttons = document.querySelectorAll(".category-filter button");
-
-  buttons.forEach((b) => b.classList.remove("active"));
-  btn.classList.add("active");
-
-  cards.forEach((card) => {
-    if (category === "all" || card.dataset.category === category) {
-      card.style.display = "block";
-    } else {
-      card.style.display = "none";
-    }
-  });
-}
-
-// ===============================
 // INISIALISASI EVENT LISTENERS
 // ===============================
 document.addEventListener("DOMContentLoaded", function () {
@@ -209,3 +193,23 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
+
+// ===============================
+// FILTER KATEGORI PRODUK
+// ===============================
+function filterCategory(category, btn) {
+  document
+    .querySelectorAll(".btn-secondary")
+    .forEach((b) => b.classList.remove("active"));
+  btn.classList.add("active");
+
+  document.querySelectorAll(".product-card").forEach((card) => {
+    const cardCategory = card.dataset.category;
+
+    if (category === "all" || cardCategory === category) {
+      card.style.display = "block";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}

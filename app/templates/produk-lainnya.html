@@ -3,9 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Finititas Shop</title>
-
+    <title>Finititas Shop - Produk Lainnya</title>
     <link rel="stylesheet" href="/static/style.css" />
+    <style>
+      .product-card.hidden {
+        display: none !important;
+      }
+    </style>
   </head>
 
   <body>
@@ -30,161 +34,44 @@
     <section class="section container produk-lainnya">
       <!-- FILTER KATEGORI -->
       <div class="category-filter">
-        <button
-          class="btn-secondary active"
-          onclick="filterCategory('all', this)"
-        >
+        <button class="btn-secondary active" onclick="filterProducts('all')">
           Semua
         </button>
-        <button class="btn-secondary" onclick="filterCategory('mouse', this)">
+        <button class="btn-secondary" onclick="filterProducts('mouse')">
           Mouse
         </button>
-        <button
-          class="btn-secondary"
-          onclick="filterCategory('keyboard', this)"
-        >
+        <button class="btn-secondary" onclick="filterProducts('keyboard')">
           Keyboard
         </button>
-        <button class="btn-secondary" onclick="filterCategory('headset', this)">
+        <button class="btn-secondary" onclick="filterProducts('headset')">
           Headset
         </button>
-        <button class="btn-secondary" onclick="filterCategory('lainnya', this)">
+        <button class="btn-secondary" onclick="filterProducts('lainnya')">
           Lainnya
         </button>
       </div>
 
+      <!-- Product Grid -->
       <div class="product-grid">
-        <!-- MOUSE -->
-        <div class="product-card" data-category="mouse">
-          <img
-            src="https://i.pinimg.com/736x/1f/69/2c/1f692c47507c69ad94d392503ebbd306.jpg"
-          />
-          <h3>EWEADN S9 Gaming Mouse</h3>
-          <p class="price">Rp 850.000</p>
-          <button class="btn-primary full" onclick="openBuyOptions(12)">
+        {% for p in products %}
+        <div class="product-card" data-category="{{ p[8] }}">
+          <!-- Perhatikan: p[8] untuk kolom category -->
+          <img src="{{ p[4] }}" alt="{{ p[1] }}" />
+          <h3>{{ p[1] }}</h3>
+          <p class="price">Rp {{ "{:,.0f}".format(p[2]) }}</p>
+          <button class="btn-primary full" onclick="openBuyOptions({{ p[0] }})">
             Beli
           </button>
-          <button class="btn-secondary full" onclick="openProductDetail(12)">
+          <button
+            class="btn-secondary full"
+            onclick="openProductDetail({{ p[0] }})"
+          >
             Lihat Produk
           </button>
         </div>
-
-        <div class="product-card" data-category="mouse">
-          <img
-            src="https://pressplayid.com/cdn/shop/files/Slide_1_95250d14-9cf0-45c4-806e-14a6f0467c29.jpg"
-          />
-          <h3>SPIRIT Pro</h3>
-          <p class="price">Rp 869.000</p>
-          <button class="btn-primary full" onclick="openBuyOptions(20)">
-            Beli
-          </button>
-          <button class="btn-secondary full" onclick="openProductDetail(20)">
-            Lihat Produk
-          </button>
-        </div>
-
-        <!-- KEYBOARD -->
-        <div class="product-card" data-category="keyboard">
-          <img
-            src="https://images.tokopedia.net/img/cache/700/aphluv/1997/1/1/2912c0f712804c01a8611055474d29cb~.jpeg"
-          />
-          <h3>WIN 68HE Keyboard</h3>
-          <p class="price">Rp 619.000</p>
-          <button class="btn-primary full" onclick="openBuyOptions(13)">
-            Beli
-          </button>
-          <button class="btn-secondary full" onclick="openProductDetail(13)">
-            Lihat Produk
-          </button>
-        </div>
-
-        <div class="product-card" data-category="keyboard">
-          <img
-            src="https://madlionskeyboard.com/wp-content/uploads/2024/11/MAD60-HE-PRO.jpg"
-          />
-          <h3>MAD60HE</h3>
-          <p class="price">Rp 1.010.00</p>
-          <button class="btn-primary full" onclick="openBuyOptions(18)">
-            Beli
-          </button>
-          <button class="btn-secondary full" onclick="openProductDetail(18)">
-            Lihat Produk
-          </button>
-        </div>
-
-        <!-- MOUSE PAD -->
-        <div class="product-card" data-category="lainnya">
-          <img
-            src="https://11908051.s21i.faiusr.com/2/3/ABUIABACGAAgjoXrtgYo2OS0xAYw3As43As.jpg"
-          />
-          <h3>TALONGAMES Mouse Pad</h3>
-          <p class="price">Rp 180.000</p>
-          <button class="btn-primary full" onclick="openBuyOptions(14)">
-            Beli
-          </button>
-          <button class="btn-secondary full" onclick="openProductDetail(14)">
-            Lihat Produk
-          </button>
-        </div>
-
-        <!-- MICROPHONE -->
-        <div class="product-card" data-category="lainnya">
-          <img
-            src="https://down-id.img.susercontent.com/file/id-11134207-7rbk9-m8yhcsq8sxgef2.webp"
-          />
-          <h3>PODIUM C Microphone</h3>
-          <p class="price">Rp 498.000</p>
-          <button class="btn-primary full" onclick="openBuyOptions(15)">
-            Beli
-          </button>
-          <button class="btn-secondary full" onclick="openProductDetail(15)">
-            Lihat Produk
-          </button>
-        </div>
-
-        <!-- HEADSET -->
-        <div class="product-card" data-category="headset">
-          <img
-            src="https://csi-zone.id/cdn/shop/files/3_0d97f29a-3868-4a88-abc4-93686bb9d7ff.png"
-          />
-          <h3>Kinera Celest Wyvern</h3>
-          <p class="price">Rp 329.000</p>
-          <button class="btn-primary full" onclick="openBuyOptions(16)">
-            Beli
-          </button>
-          <button class="btn-secondary full" onclick="openProductDetail(16)">
-            Lihat Produk
-          </button>
-        </div>
-
-        <div class="product-card" data-category="headset">
-          <img
-            src="https://csi-zone.id/cdn/shop/files/066ef4c1-87b7-43e1-b90a-fa0f80b6807f.jpg"
-          />
-          <h3>Moondrop CHU 2</h3>
-          <p class="price">Rp 286.000</p>
-          <button class="btn-primary full" onclick="openBuyOptions(19)">
-            Beli
-          </button>
-          <button class="btn-secondary full" onclick="openProductDetail(19)">
-            Lihat Produk
-          </button>
-        </div>
-
-        <!-- CABLE -->
-        <div class="product-card" data-category="lainnya">
-          <img
-            src="https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//catalog-image/92/MTA-116342516/no_brand_xinhs_rainbow_blue_spc_2pin-mmcx_3-5mm-2-5mm-4-4mm_earphone_cable_full01_7d803e48.jpg"
-          />
-          <h3>XINHS Rainbow Blue</h3>
-          <p class="price">Rp 199.000</p>
-          <button class="btn-primary full" onclick="openBuyOptions(17)">
-            Beli
-          </button>
-          <button class="btn-secondary full" onclick="openProductDetail(17)">
-            Lihat Produk
-          </button>
-        </div>
+        {% else %}
+        <p style="text-align: center">Produk belum tersedia</p>
+        {% endfor %}
       </div>
 
       <!-- BUY POPUP -->
@@ -223,6 +110,92 @@
       </div>
     </section>
 
+    <!-- SCRIPT YANG PASTI BEKERJA -->
+    <script>
+      // Fungsi filter yang sangat sederhana
+      function filterProducts(category) {
+        console.log("Filtering by:", category);
+
+        // Update tombol active
+        const buttons = document.querySelectorAll(".category-filter button");
+        buttons.forEach((btn) => {
+          btn.classList.remove("active");
+          if (
+            btn.textContent.toLowerCase().includes(category) ||
+            (category === "all" && btn.textContent.includes("Semua"))
+          ) {
+            btn.classList.add("active");
+          }
+        });
+
+        // Filter produk
+        const products = document.querySelectorAll(".product-card");
+        console.log("Total produk:", products.length);
+
+        let visibleCount = 0;
+        products.forEach((product) => {
+          const productCategory = product.getAttribute("data-category");
+          console.log(
+            `Produk: ${
+              product.querySelector("h3").textContent
+            }, Kategori: ${productCategory}`
+          );
+
+          if (category === "all" || productCategory === category) {
+            product.style.display = "block";
+            visibleCount++;
+          } else {
+            product.style.display = "none";
+          }
+        });
+
+        console.log(`Menampilkan ${visibleCount} produk`);
+      }
+
+      function openProductDetail(productId) {
+        console.log("Opening product detail for:", productId);
+        document.getElementById("productModal").style.display = "flex";
+      }
+
+      function closeProductDetail() {
+        document.getElementById("productModal").style.display = "none";
+      }
+
+      // Setup event untuk klik di luar modal
+      document.addEventListener("DOMContentLoaded", function () {
+        console.log("Halaman produk lainnya dimuat!");
+
+        // Cek semua produk dan kategorinya
+        const products = document.querySelectorAll(".product-card");
+        console.log("=== DAFTAR PRODUK DAN KATEGORI ===");
+        products.forEach((product, index) => {
+          console.log(
+            `${index + 1}. ${
+              product.querySelector("h3").textContent
+            } - Kategori: ${product.getAttribute("data-category")}`
+          );
+        });
+
+        // Event untuk tutup modal
+        const buyOptions = document.getElementById("buyOptions");
+        const productModal = document.getElementById("productModal");
+
+        if (buyOptions) {
+          buyOptions.addEventListener("click", function (e) {
+            if (e.target === this) closeBuyOptions();
+          });
+        }
+
+        if (productModal) {
+          productModal.addEventListener("click", function (e) {
+            if (e.target === this) closeProductDetail();
+          });
+        }
+
+        // Tampilkan semua produk saat pertama kali dimuat
+        filterProducts("all");
+      });
+    </script>
     <script src="/static/script.js"></script>
   </body>
 </html>

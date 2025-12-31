@@ -1,0 +1,17 @@
+<div class="product-card">
+  <img src="{{ product[4] }}" alt="{{ product[1] }}" />
+
+  <h3>{{ product[1] }}</h3>
+  <p class="price">Rp {{ product[2] }}</p>
+
+  <button class="btn-primary full" onclick="openBuyOptions({{ product[0] }})">
+    Beli
+  </button>
+
+  <button
+    class="btn-secondary full"
+    onclick="openProductDetail({{ product[0] }})"
+  >
+    Lihat Produk
+  </button>
+</div>

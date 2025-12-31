@@ -6,14 +6,35 @@ shop_bp = Blueprint("shop", __name__)
 @shop_bp.route("/")
 def index():
     cur = mysql.connection.cursor()
+
+    cur.execute("SELECT * FROM products WHERE category='promo'")
+    promo_products = cur.fetchall()
+
+    cur.execute("SELECT * FROM products WHERE category='peak'")
+    peak_products = cur.fetchall()
+
+    cur.close()
+
+    return render_template(
+        "index.html",
+        promo_products=promo_products,
+        peak_products=peak_products
+    )
+
+
+
+@shop_bp.route('/produk-lainnya')
+def produk_lainnya():
+    cur = mysql.connection.cursor()
     cur.execute("SELECT * FROM products")
     products = cur.fetchall()
     cur.close()
-    return render_template("index.html", products=products)
-
-@shop_bp.route("/produk-lainnya")
-def produk_lainnya():
-    return render_template("produk-lainnya.html")
+    
+    # Debug: Tampilkan struktur data
+    for i, p in enumerate(products):
+        print(f"Product {i}: {p}")
+    
+    return render_template('produk-lainnya.html', products=products)
 
 
 # ==============================
@@ -100,6 +121,7 @@ def remove_from_cart():
     cur.close()
     return jsonify({"success": True, "cartCount": count})
 
+
 # ==============================
 # CART PAGE
 # ==============================
@@ -154,7 +176,7 @@ def checkout():
         return redirect(url_for("auth.login"))
     product_id = request.args.get("product_id", type=int)
     if not product_id:
-        return redirect(url_for("index"))
+        return redirect(url_for("shop.index"))
 
     cur = mysql.connection.cursor()
     cur.execute("""
@@ -168,7 +190,7 @@ def checkout():
 
     if not row:
         flash("Produk tidak ditemukan.")
-        return redirect(url_for("index"))
+        return redirect(url_for("shop.index"))
 
 
     # UBAH KE DICTIONARY
@@ -227,3 +249,132 @@ def api_product(product_id):
         "image": row[3],
         "description": row[4]
     })
+
+
+
+# ==============================
+# PROCESS CHECKOUT (FINAL)
+# ==============================
+@shop_bp.route("/process_checkout", methods=["POST"])
+def process_checkout():
+    if "user_id" not in session:
+        flash("Silakan login terlebih dahulu.")
+        return redirect(url_for("auth.login"))
+
+    payment_method = request.form.get("payment_method")
+    if not payment_method:
+        flash("Pilih metode pembayaran.")
+        return redirect(url_for("shop.index"))
+
+    user_id = session["user_id"]
+    cur = mysql.connection.cursor()
+
+    # ======================
+    # AMBIL CART
+    # ======================
+    cur.execute("SELECT cart_id FROM carts WHERE user_id=%s", (user_id,))
+    cart = cur.fetchone()
+
+    if not cart:
+        flash("Keranjang kosong.")
+        return redirect(url_for("shop.cart"))
+
+    cart_id = cart[0]
+
+    # ======================
+    # AMBIL ITEM CART
+    # ======================
+    cur.execute("""
+        SELECT ci.product_id, ci.quantity, p.price
+        FROM cart_items ci
+        JOIN products p ON ci.product_id = p.product_id
+        WHERE ci.cart_id=%s
+    """, (cart_id,))
+    items = cur.fetchall()
+
+    if not items:
+        flash("Keranjang kosong.")
+        return redirect(url_for("shop.cart"))
+
+    # HITUNG TOTAL
+    total = sum(qty * price for _, qty, price in items)
+
+    # BUAT ORDER
+    cur.execute("""
+        INSERT INTO orders (user_id, total, status)
+        VALUES (%s, %s, 'paid')
+    """, (user_id, total))
+    order_id = cur.lastrowid
+
+
+    # ORDER ITEMS + UPDATE STOK
+    for product_id, qty, price in items:
+        subtotal = qty * price
+
+        cur.execute("""
+            INSERT INTO order_items (order_id, product_id, quantity, subtotal)
+            VALUES (%s, %s, %s, %s)
+        """, (order_id, product_id, qty, subtotal))
+
+        cur.execute("""
+            UPDATE products
+            SET stock = stock - %s
+            WHERE product_id = %s
+        """, (qty, product_id))
+
+    # ======================
+    # KOSONGKAN CART
+    # ======================
+    cur.execute("DELETE FROM cart_items WHERE cart_id=%s", (cart_id,))
+    cur.execute("DELETE FROM carts WHERE cart_id=%s", (cart_id,))
+
+    mysql.connection.commit()
+    cur.close()
+
+    session["cart_total"] = 0
+    flash("Pembayaran berhasil! Pesanan Anda sedang diproses.", "success")
+    return redirect(url_for("shop.index"))
+
+
+
+# ==============================
+# PROCESS CHECKOUT CART
+
+@shop_bp.route("/checkout-cart")
+def checkout_cart():
+    if "user_id" not in session:
+        flash("Silakan login terlebih dahulu.")
+        return redirect(url_for("auth.login"))
+
+    user_id = session["user_id"]
+    cur = mysql.connection.cursor()
+
+    cur.execute("""
+        SELECT p.product_id, p.name, p.image, ci.quantity, p.price
+        FROM cart_items ci
+        JOIN products p ON ci.product_id = p.product_id
+        JOIN carts c ON ci.cart_id = c.cart_id
+        WHERE c.user_id = %s
+    """, (user_id,))
+    items = cur.fetchall()
+
+    if not items:
+        flash("Keranjang kosong.")
+        return redirect(url_for("shop.cart"))
+
+    total = sum(item[3] * item[4] for item in items)
+
+    cur.close()
+
+    PAYMENT_METHODS = [
+        ("bank_transfer", "Transfer Bank"),
+        ("ewallet", "E-Wallet"),
+        ("cod", "COD"),
+    ]
+
+    return render_template(
+        "checkout_cart.html",
+        items=items,
+        total=total,
+        PAYMENT_METHODS=PAYMENT_METHODS
+    )
