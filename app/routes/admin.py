@@ -33,13 +33,14 @@ def add_product():
         stock = request.form["stock"]
         image = request.form["image"]
         description = request.form.get("description")
+        category = request.form.get("category", "lainnya")  # Tambah ini
 
         cur = mysql.connection.cursor()
         cur.execute("""
             INSERT INTO products
-            (name, price, stock, image, description)
-            VALUES (%s, %s, %s, %s, %s)
-        """, (name, price, stock, image, description))
+            (name, price, stock, image, description, category)
+            VALUES (%s, %s, %s, %s, %s, %s)
+        """, (name, price, stock, image, description, category))  # Tambah category
         mysql.connection.commit()
         cur.close()
 
@@ -47,7 +48,6 @@ def add_product():
         return redirect(url_for("admin.products"))
 
     return render_template("admin/add_product.html")
-
 
 
 @admin_bp.route("/products/delete/<int:product_id>")

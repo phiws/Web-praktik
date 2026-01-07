@@ -31,12 +31,16 @@
         placeholder="URL Gambar"
         required
       /><br /><br />
-      <input
-        type="text"
-        name="category"
-        placeholder="Kategori"
-        required
-      /><br /><br />
+
+      <!-- Ganti input text dengan select dropdown -->
+      <select name="category" required>
+        <option value="" disabled selected>Pilih Kategori</option>
+        <option value="mouse">Mouse</option>
+        <option value="headset">Headset</option>
+        <option value="keyboard">Keyboard</option>
+        <option value="lainnya">Lainnya</option></select
+      ><br /><br />
+
       <textarea name="description" placeholder="Deskripsi Produk"></textarea
       ><br /><br />
       <button type="submit">Simpan</button>
@@ -51,7 +55,8 @@
         <th>Nama</th>
         <th>Harga</th>
         <th>Stok</th>
-        <th>Category</th>
+        <th>Kategori</th>
+        <!-- Ubah "Category" menjadi "Kategori" -->
         <th>Aksi</th>
       </tr>
       {% for p in products %}
@@ -60,7 +65,10 @@
         <td>{{ p[1] }}</td>
         <td>Rp {{ "{:,}".format(p[2]) }}</td>
         <td>{{ p[3] }}</td>
-        <td>{{ p[4] }}</td>
+        <td>
+          {% if p[6] == 'mouse' %} Mouse {% elif p[6] == 'headset' %} Headset {%
+          elif p[6] == 'keyboard' %} Keyboard {% else %} Lainnya {% endif %}
+        </td>
         <td>
           <a
             href="{{ url_for('admin.delete_product', product_id=p[0]) }}"

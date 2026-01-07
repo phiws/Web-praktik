@@ -13,20 +13,30 @@
         <ul>
           {% for item in items %}
           <li>
-            {{ item[1] }} x {{ item[3] }} — Rp {{ "{:,}".format(item[3] *
-            item[4]) }}
+            {{ item.name }} x {{ item.quantity }} — Rp {{
+            "{:,}".format(item.subtotal) }}
           </li>
+
           {% endfor %}
         </ul>
 
         <h3>Total: Rp {{ "{:,}".format(total) }}</h3>
 
-        <form method="POST" action="{{ url_for('shop.process_checkout') }}">
+        <form
+          method="POST"
+          action="{{ url_for('shop.process_checkout_cart') }}"
+        >
           {% for key, label in PAYMENT_METHODS %}
           <label>
-            <input type="radio" name="payment_method" value="{{ key }}" />
-            {{ label }} </label
-          ><br />
+            <input
+              type="radio"
+              name="payment_method"
+              value="{{ key }}"
+              required
+            />
+            {{ label }}
+          </label>
+          <br />
           {% endfor %}
 
           <button type="submit" class="btn-primary full">Bayar Sekarang</button>

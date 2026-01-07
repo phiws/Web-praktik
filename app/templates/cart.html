@@ -43,10 +43,10 @@
 
             <div class="cart-info" style="flex: 1">
               <h3 style="margin: 0 0 6px 0">{{ item.name }}</h3>
-              <p style="margin: 0; font-size: 14px">Qty: {{ item.qty }}</p>
+              <p style="margin: 0; font-size: 14px">Qty: {{ item.quantity }}</p>
               <p style="margin: 6px 0 10px 0">
                 Harga:
-                <strong> Rp {{ "{:,}".format(item.price * item.qty) }} </strong>
+                <strong> Rp {{ "{:,}".format(item.subtotal) }} </strong>
               </p>
 
               <button
